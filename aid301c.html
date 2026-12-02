@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AID301c Study Hub — 135 Câu Ôn Thi AI Enterprise Workflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: '#0F172A',
+            muted: '#475569',
+            surface: '#F8FAFC',
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              600: '#4F46E5',
+              700: '#4338CA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #F8FAFC; color: #0F172A; }
+    .flip-scene { perspective: 1200px; }
+    .flip-card { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; position: relative; }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+    .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+    .opt-btn { transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease; }
+    .opt-btn:active { transform: scale(0.995); }
+    code.inline-code { font-family: 'JetBrains Mono', monospace; background: #F1F5F9; color: #0F172A; padding: 0.1rem 0.35rem; border-radius: 0.3rem; font-size: 0.875em; }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-display font-bold text-sm shadow-sm">
+          AI
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-slate-900 text-base tracking-tight">AID301c Study Hub</div>
+          <div class="text-xs text-slate-500 hidden sm:block">SU26-RE • SP26-FE • SU26-FE (135 câu)</div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl" role="tablist" aria-label="Điều hướng chính">
+        <button data-tab="overview" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors" role="tab">Tổng quan</button>
+        <button data-tab="practice" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors" role="tab">Luyện tập</button>
+        <button data-tab="flashcards" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors" role="tab">Flashcards</button>
+        <button data-tab="bank" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors" role="tab">Ngân hàng</button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerMasteryPill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          0/135 đã thuộc
+        </span>
+        <button id="openResetModalBtn" title="Đặt lại tiến độ" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors" aria-label="Đặt lại tiến độ">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- VIEW 1: OVERVIEW -->
+    <section id="view-overview" class="space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Câu duy nhất</div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="font-display text-3xl font-extrabold text-slate-900">135</span>
+            <span class="text-xs text-slate-500">/ 150 gốc</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Câu trùng (RE ↔ SP26)</div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="font-display text-3xl font-extrabold text-indigo-600">15</span>
+            <span class="text-xs text-indigo-600 font-medium">30% đề</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Đã thuộc</div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="statMastered" class="font-display text-3xl font-extrabold text-emerald-600">0</span>
+            <span id="statMasteredPct" class="text-xs text-slate-500">0%</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Độ chính xác</div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="statAccuracy" class="font-display text-3xl font-extrabold text-slate-900">—</span>
+            <span id="statAttempted" class="text-xs text-slate-500">0 lượt làm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Quick Start Presets -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="font-display font-bold text-lg text-slate-900">Bắt đầu ôn nhanh</h2>
+            <p class="text-sm text-slate-500 mt-1">Chọn bộ câu hỏi ưu tiên để tối ưu điểm số trước khi thi.</p>
+            <div class="mt-5 space-y-2.5">
+              <button data-preset="dups" class="preset-btn w-full text-left px-4 py-3.5 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-50 flex items-center justify-between transition-colors">
+                <div>
+                  <div class="font-semibold text-sm text-indigo-950">Ôn 15 câu trùng nguyên văn</div>
+                  <div class="text-xs text-indigo-700 mt-0.5">Xuất hiện cả ở SU26-RE và SP26-FE</div>
+                </div>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-indigo-600"></i>
+              </button>
+
+              <button data-preset="traps" class="preset-btn w-full text-left px-4 py-3.5 rounded-xl border border-amber-200 bg-amber-50/60 hover:bg-amber-50 flex items-center justify-between transition-colors">
+                <div>
+                  <div class="font-semibold text-sm text-amber-950">Luyện câu Bẫy & Chọn nhiều (2–3 ý)</div>
+                  <div class="text-xs text-amber-800 mt-0.5">Câu lab AAVAIL, ngược trực giác & Multi-select</div>
+                </div>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-amber-700"></i>
+              </button>
+
+              <button data-preset="unmastered" class="preset-btn w-full text-left px-4 py-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center justify-between transition-colors">
+                <div>
+                  <div class="font-semibold text-sm text-slate-900">Ôn các câu chưa thuộc</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Tự động lọc những câu bạn chưa đánh dấu thuộc</div>
+                </div>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Thi thử theo từng đề (50 câu • 45 phút)</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-mock="SU26-FE" class="mock-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-center transition-colors">
+                <div class="font-mono font-semibold text-xs text-slate-900">SU26-FE</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">50 câu</div>
+              </button>
+              <button data-mock="SP26-FE" class="mock-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-center transition-colors">
+                <div class="font-mono font-semibold text-xs text-slate-900">SP26-FE</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">50 câu</div>
+              </button>
+              <button data-mock="SU26-RE" class="mock-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-center transition-colors">
+                <div class="font-mono font-semibold text-xs text-slate-900">SU26-RE</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">50 câu</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topic Distribution Chart -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display font-bold text-lg text-slate-900">Phân bố 135 câu theo chủ đề</h2>
+              <p class="text-sm text-slate-500">Nhấn vào bất kỳ chủ đề nào bên dưới để luyện tập riêng mảng đó.</p>
+            </div>
+          </div>
+          <div class="relative h-64">
+            <canvas id="topicChart"></canvas>
+          </div>
+          <div id="topicChips" class="mt-4 flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PRACTICE / MOCK EXAM -->
+    <section id="view-practice" class="hidden space-y-5">
+      <!-- Controls Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="filterSet" class="text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Tất cả (135 câu duy nhất)</option>
+            <option value="SU26-FE">Đề SU26-FE (50 câu)</option>
+            <option value="SP26-FE">Đề SP26-FE (50 câu)</option>
+            <option value="SU26-RE">Đề SU26-RE (50 câu)</option>
+            <option value="dups">15 câu trùng (RE ↔ SP26)</option>
+            <option value="traps">Câu Bẫy & Chọn nhiều</option>
+            <option value="flagged">Câu đã đánh dấu</option>
+            <option value="unmastered">Câu chưa thuộc</option>
+          </select>
+
+          <select id="filterTopic" class="text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Mọi chủ đề</option>
+          </select>
+
+          <button id="shuffleBtn" class="inline-flex items-center gap-1.5 text-sm px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 font-medium text-slate-700 transition-colors">
+            <i data-lucide="shuffle" class="w-4 h-4"></i> Trộn câu
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div id="examTimerBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-sm font-semibold">
+            <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
+            <span id="examTimerText">45:00</span>
+          </div>
+          <button id="toggleModeBtn" class="inline-flex items-center gap-1.5 text-sm px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold transition-colors">
+            Chế độ: Luyện tập
+          </button>
+          <button id="finishExamBtn" class="hidden text-sm px-3.5 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-semibold transition-colors">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Summary Banner (shown after submitting mock exam) -->
+      <div id="examResultBanner" class="hidden bg-white rounded-2xl border-2 border-indigo-200 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Kết quả thi thử</div>
+          <div id="examResultScore" class="font-display text-2xl font-extrabold text-slate-900 mt-0.5"></div>
+          <div id="examResultDetail" class="text-sm text-slate-600 mt-0.5"></div>
+        </div>
+        <button id="retryExamBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+          Làm lại bài này
+        </button>
+      </div>
+
+      <!-- Main Single-Focus Practice Area -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div id="practiceEmpty" class="hidden py-12 text-center">
+            <div class="text-slate-900 font-semibold">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>
+            <p class="text-sm text-slate-500 mt-1">Thử đổi sang "Tất cả (135 câu duy nhất)" để tiếp tục ôn tập.</p>
+          </div>
+
+          <div id="practiceCard">
+            <!-- Top Meta Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="qCounter" class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-900 text-white">1 / 135</span>
+                <span id="qTopicBadge" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700"></span>
+                <span id="qExamBadges" class="flex flex-wrap gap-1.5"></span>
+                <span id="qMultiBadge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800"></span>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button id="flagBtn" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5"></i> Đánh dấu
+                </button>
+                <button id="masterBtn" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Đã thuộc
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Text -->
+            <div id="qText" class="mt-6 text-lg sm:text-[19px] leading-relaxed font-semibold text-slate-900"></div>
+            <pre id="qCodeBlock" class="hidden mt-4 p-4 rounded-xl bg-[#0B1120] text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed"></pre>
+
+            <!-- Options -->
+            <div id="qOptions" class="mt-6 space-y-2.5"></div>
+
+            <!-- Explanation Callout -->
+            <div id="qExplanationBox" class="hidden mt-6 space-y-3">
+              <div id="qResultStatus" class="text-sm font-bold flex items-center gap-2"></div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Giải thích</div>
+                <div id="qExpText"></div>
+              </div>
+              <div id="qTrapBox" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900 leading-relaxed">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">Lưu ý / Bẫy đề</div>
+                <div id="qTrapText"></div>
+              </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <button id="prevBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Câu trước
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button id="checkBtn" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-sm">
+                  Kiểm tra đáp án
+                </button>
+                <button id="nextBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-40 transition-colors">
+                  Câu tiếp <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+            <div class="mt-3 text-[11px] text-slate-400 hidden sm:block">
+              Phím tắt: <span class="font-mono">1–6</span> chọn đáp án • <span class="font-mono">Enter</span> kiểm tra / câu tiếp • <span class="font-mono">← / →</span> chuyển câu
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Question Palette -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-bold text-sm text-slate-900">Danh sách câu hỏi</h3>
+            <span id="paletteSummary" class="text-xs text-slate-500 font-mono">0/0</span>
+          </div>
+          <div id="questionPalette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-500">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Đúng</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Sai</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Đánh dấu</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>Đang chọn</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FLASHCARDS -->
+    <section id="view-flashcards" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4">
+        <div class="flex items-center gap-2">
+          <select id="fcFilter" class="text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-medium text-slate-800">
+            <option value="unmastered">Chưa thuộc</option>
+            <option value="all">Tất cả 135 thẻ</option>
+            <option value="dups">15 câu trùng</option>
+            <option value="traps">Câu Bẫy & Chọn nhiều</option>
+            <option value="flagged">Đã đánh dấu</option>
+          </select>
+          <span id="fcCounter" class="font-mono text-xs font-semibold text-slate-500 px-2">1 / 135</span>
+        </div>
+        <button id="fcShuffleBtn" class="inline-flex items-center gap-1.5 text-sm px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 font-medium text-slate-700">
+          <i data-lucide="shuffle" class="w-4 h-4"></i> Trộn thẻ
+        </button>
+      </div>
+
+      <div id="fcEmpty" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+        <div class="font-display font-bold text-lg text-emerald-700">Tuyệt vời! Bạn đã thuộc hết nhóm thẻ này.</div>
+        <p class="text-sm text-slate-500 mt-1">Đổi bộ lọc sang "Tất cả 135 thẻ" để ôn lại toàn bộ.</p>
+      </div>
+
+      <div id="fcStage" class="space-y-4">
+        <div id="fcScene" class="flip-scene cursor-pointer select-none" tabindex="0" role="button" aria-label="Lật thẻ flashcard">
+          <div id="fcCard" class="flip-card min-h-[340px]">
+            <!-- Front -->
+            <div class="flip-face absolute inset-0 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span id="fcTopic" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700"></span>
+                  <span id="fcExams" class="font-mono text-xs text-slate-400"></span>
+                </div>
+                <div id="fcFrontQ" class="mt-6 text-lg sm:text-xl font-bold text-slate-900 leading-relaxed"></div>
+                <div id="fcFrontOpts" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-600"></div>
+              </div>
+              <div class="text-center text-xs text-slate-400 pt-4 border-t border-slate-100">
+                Nhấn vào thẻ hoặc phím <span class="font-mono">Space</span> để xem đáp án
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="flip-face flip-back absolute inset-0 bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-sm p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Đáp án đúng</div>
+                <div id="fcBackAns" class="mt-3 text-lg sm:text-xl font-bold text-white leading-snug"></div>
+                <div class="mt-5 p-4 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-slate-200 leading-relaxed">
+                  <div id="fcBackExp"></div>
+                </div>
+                <div id="fcBackTrap" class="hidden mt-3 text-xs text-amber-300 bg-amber-950/50 border border-amber-800/60 px-3.5 py-2.5 rounded-xl"></div>
+              </div>
+              <div class="text-center text-xs text-slate-400 pt-4 border-t border-slate-800">
+                Đánh giá mức độ ghi nhớ của bạn bên dưới
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <button id="fcPrevBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            ← Thẻ trước
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="fcReviewAgainBtn" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 text-sm font-semibold transition-colors">
+              Cần ôn lại
+            </button>
+            <button id="fcGotItBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-sm font-semibold transition-colors">
+              Đã thuộc ✓
+            </button>
+          </div>
+          <button id="fcNextBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            Thẻ tiếp →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: QUESTION BANK -->
+    <section id="view-bank" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="relative flex-1 min-w-[220px]">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="bankSearch" type="text" placeholder="Tìm theo từ khóa (vd: kubectl, Docker, AAVAIL, F1, Spark...)" class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="bankFilter" class="text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-medium text-slate-800">
+            <option value="all">Tất cả (135)</option>
+            <option value="dups">15 câu trùng</option>
+            <option value="multi">Câu chọn nhiều (5)</option>
+            <option value="traps">Câu bẫy / Lab</option>
+            <option value="flagged">Đã đánh dấu</option>
+            <option value="SU26-FE">SU26-FE</option>
+            <option value="SP26-FE">SP26-FE</option>
+            <option value="SU26-RE">SU26-RE</option>
+          </select>
+          <button id="bankRevealAllBtn" class="text-sm px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 font-medium text-slate-700">
+            Hiện tất cả đáp án
+          </button>
+        </div>
+      </div>
+
+      <div id="bankCount" class="text-xs font-medium text-slate-500 px-1">Hiển thị 135 câu hỏi</div>
+      <div id="bankList" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <!-- In-page Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-6 shadow-xl">
+      <h3 class="font-display font-bold text-lg text-slate-900">Đặt lại tiến độ ôn tập?</h3>
+      <p class="text-sm text-slate-600 mt-1.5">Toàn bộ danh sách câu đã thuộc, câu đánh dấu và thống kê độ chính xác sẽ được xóa về 0.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelResetBtn" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">Hủy</button>
+        <button id="confirmResetBtn" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700">Xóa tiến độ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "exams": [{"exam": "SU26-RE", "num": 1}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Which type of service exposes an application to external users?", "opts": [{"k": "A", "t": "Cluster IP"}, {"k": "B", "t": "Node Port"}, {"k": "C", "t": "Load Balancer"}, {"k": "D", "t": "Internal Service"}], "ans": ["C"], "exp": "Load Balancer cấp một external IP để phân phối lưu lượng từ người dùng bên ngoài vào các pod trong cluster Kubernetes.", "trap": "Cluster IP chỉ dùng nội bộ; Node Port mở cổng trên từng node nhưng chuẩn production để expose ra ngoài là Load Balancer."}, {"id": 2, "exams": [{"exam": "SU26-RE", "num": 2}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What is the purpose of logging in model performance monitoring?", "opts": [{"k": "A", "t": "To increase the size of the dataset"}, {"k": "B", "t": "To track changes and identify performance issues"}, {"k": "C", "t": "To improve the user interface"}, {"k": "D", "t": "To reduce computational costs"}], "ans": ["B"], "exp": "Logging ghi lại phiên bản model, timestamp, thời gian chạy và dự đoán để theo dõi sự thay đổi và phát hiện sớm suy giảm hiệu năng (drift/bugs)."}, {"id": 3, "exams": [{"exam": "SU26-RE", "num": 3}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What file format does Kubernetes use to define resources for deployment?", "opts": [{"k": "A", "t": "JSON"}, {"k": "B", "t": "XML"}, {"k": "C", "t": "YAML"}, {"k": "D", "t": "CSV"}], "ans": ["C"], "exp": "Kubernetes sử dụng các file manifest định dạng YAML để khai báo Pods, Deployments, Services và cấu hình triển khai."}, {"id": 4, "exams": [{"exam": "SU26-RE", "num": 4}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What is the role of Kube DNS in Kubernetes?", "opts": [{"k": "A", "t": "To manage the API server"}, {"k": "B", "t": "To provide service discovery for pods"}, {"k": "C", "t": "To monitor application health"}, {"k": "D", "t": "To create YAML manifests"}], "ans": ["B"], "exp": "Kube DNS cung cấp cơ chế phân giải tên miền nội bộ (service discovery) giúp các pod và service tìm thấy nhau dễ dàng."}, {"id": 5, "exams": [{"exam": "SU26-RE", "num": 5}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Which tool can be used to verify the robustness of machine learning models?", "opts": [{"k": "A", "t": "TensorFlow"}, {"k": "B", "t": "Adversarial Robustness Toolbox"}, {"k": "C", "t": "Scikit-learn"}, {"k": "D", "t": "Keras"}], "ans": ["B"], "exp": "Adversarial Robustness Toolbox (ART) do IBM phát triển chuyên dùng để kiểm thử và phòng thủ mô hình ML trước các cuộc tấn công đối nghịch (evasion, poisoning, extraction)."}, {"id": 6, "exams": [{"exam": "SU26-RE", "num": 6}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "AAVAIL Management has described their needs to you in the language of business. How would you describe this project in the language of Data Science?", "opts": [{"k": "A", "t": "Recommender system"}, {"k": "B", "t": "A/B Testing"}, {"k": "C", "t": "Dimensionality Reduction"}, {"k": "D", "t": "Regression Analysis"}, {"k": "E", "t": "Unsupervised Learning"}, {"k": "F", "t": "Classification Analysis"}], "ans": ["A"], "exp": "Trong case study AAVAIL (nền tảng streaming), bài toán kinh doanh đề xuất nội dung phù hợp cho người dùng được chuyển thành bài toán Recommender system.", "trap": "Câu nhớ ngữ cảnh case study AAVAIL trong khóa IBM."}, {"id": 7, "exams": [{"exam": "SU26-RE", "num": 7}, {"exam": "SP26-FE", "num": 10}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What is a poisoning attack?", "opts": [{"k": "A", "t": "An attack that occurs during model deployment"}, {"k": "B", "t": "An attack that injects malicious data into the training set"}, {"k": "C", "t": "An attack that modifies the model's architecture"}, {"k": "D", "t": "An attack that occurs only at test time"}], "ans": ["B"], "exp": "Poisoning attack (tấn công đầu độc dữ liệu) chèn dữ liệu độc hại/sai lệch vào tập huấn luyện (training set) để làm sai lệch hành vi mô hình."}, {"id": 8, "exams": [{"exam": "SU26-RE", "num": 8}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Which of the following are three services provided by IBM Watson OpenScale?", "opts": [{"k": "A", "t": "Automatic CSS-HTML Generation, Hyerparameter Tuning, Performance Metrics"}, {"k": "B", "t": "Compliance, Cross Regional Availabilty, Automatic Backup"}, {"k": "C", "t": "Drift Monitoring, Fairness, Explainability"}, {"k": "D", "t": "General Artificial Intelligence, Time Travel, World Domination"}], "ans": ["C"], "exp": "Ba trụ cột chính của IBM Watson OpenScale khi giám sát AI production là: Drift Monitoring (phát hiện trôi dữ liệu/hiệu năng), Fairness (công bằng/giảm bias) và Explainability (khả năng giải thích)."}, {"id": 9, "exams": [{"exam": "SU26-RE", "num": 9}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What happens if a pod fails in a Kubernetes deployment?", "opts": [{"k": "A", "t": "The deployment is deleted"}, {"k": "B", "t": "A new pod is created to replace it"}, {"k": "C", "t": "The application stops running"}, {"k": "D", "t": "The kubelet is notified"}], "ans": ["B"], "exp": "Kubernetes Deployment có cơ chế tự phục hồi (self-healing): khi một pod bị lỗi, ReplicaSet tự động tạo pod mới để duy trì đúng số bản sao (desired state)."}, {"id": 10, "exams": [{"exam": "SU26-RE", "num": 10}, {"exam": "SP26-FE", "num": 20}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What is the purpose of kubectl in kubernetes?", "opts": [{"k": "A", "t": "Automatic logging of requests and responses"}, {"k": "B", "t": "A tool that makes it easy to run a single-node cluster locally"}, {"k": "C", "t": "The primary node agent on each node, responsible for the processes running on that machine"}, {"k": "D", "t": "The CLI for communicating with the kubernetes cluster"}], "ans": ["D"], "exp": "kubectl là công cụ dòng lệnh (CLI) để giao tiếp với Kubernetes API server. Lưu ý: B là Minikube, C là Kubelet."}, {"id": 11, "exams": [{"exam": "SU26-RE", "num": 11}, {"exam": "SP26-FE", "num": 33}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Which of the following is a key aspect of applying data transformations?", "opts": [{"k": "A", "t": "Data collection"}, {"k": "B", "t": "Iteration"}, {"k": "C", "t": "Data visualization"}, {"k": "D", "t": "Data storage"}], "ans": ["B"], "exp": "Áp dụng biến đổi dữ liệu (feature engineering / transformations) là quá trình lặp đi lặp lại (Iteration) song song với đánh giá mô hình để tìm biểu diễn tốt nhất."}, {"id": 12, "exams": [{"exam": "SU26-RE", "num": 12}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "In the context of topic modeling, what does the bag-of-words representation refer to?", "opts": [{"k": "A", "t": "A method of visualizing data in three dimensions."}, {"k": "B", "t": "A technique for organizing documents based on their length."}, {"k": "C", "t": "A way of representing text data by counting the frequency of words."}, {"k": "D", "t": "A model that predicts the next word in a sentence."}], "ans": ["C"], "exp": "Bag-of-Words (BoW) biểu diễn văn bản dưới dạng vector đếm tần suất xuất hiện của từng từ, bỏ qua thứ tự ngữ pháp."}, {"id": 13, "exams": [{"exam": "SU26-RE", "num": 13}, {"exam": "SP26-FE", "num": 49}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "The .fit_transform method corresponds to which scikit-learn interface(s)?", "opts": [{"k": "A", "t": "Transformer, Estimator, Predictor"}, {"k": "B", "t": "Transformer, Estimator"}, {"k": "C", "t": "Estimator, Predictor"}, {"k": "D", "t": "Transformer"}, {"k": "E", "t": "Transformer, Predictor"}], "ans": ["B"], "exp": "Trong scikit-learn, .fit() thuộc giao diện Estimator (học tham số từ dữ liệu) và .transform() thuộc giao diện Transformer (biến đổi dữ liệu), nên .fit_transform() kết hợp cả hai."}, {"id": 14, "exams": [{"exam": "SU26-RE", "num": 14}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "Which of the following is NOT a type of interface in scikit-learn?", "opts": [{"k": "A", "t": "Transformer interface"}, {"k": "B", "t": "Estimator interface"}, {"k": "C", "t": "Predictor interface"}, {"k": "D", "t": "Classifier interface"}], "ans": ["D"], "exp": "Scikit-learn được thiết kế xoay quanh đúng 3 giao diện cốt lõi: Estimator, Transformer và Predictor. Không có 'Classifier interface' riêng biệt."}, {"id": 15, "exams": [{"exam": "SU26-RE", "num": 15}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "What is the primary focus of the F1 Score?", "opts": [{"k": "A", "t": "True negatives."}, {"k": "B", "t": "False positives."}, {"k": "C", "t": "True positives and false negatives."}, {"k": "D", "t": "True positives and false positives."}], "ans": ["C"], "exp": "Theo đáp án chuẩn của đề SU26-RE là C (True positives and false negatives). F1 Score bỏ qua True Negatives và tập trung vào chất lượng dự đoán lớp dương.", "trap": "Câu dễ gây tranh cãi: về mặt toán học F1 dùng cả TP, FP, FN, nhưng key chính thức của trường chọn C."}, {"id": 16, "exams": [{"exam": "SU26-RE", "num": 16}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "Your company is convinced it is time to change the nature of your companies core product and management has come to ask your advise. Which question DOES NOT exemplify scientific thinking in this situation?", "opts": [{"k": "A", "t": "Do we have any data like a corpus of customer feedback to support this decision?"}, {"k": "B", "t": "Can we run an experiment like A/B testing to see if it helps support this decision?"}, {"k": "C", "t": "Which members of leadership support this decision?"}, {"k": "D", "t": "Have any other companies been successful making a comparable change?"}], "ans": ["C"], "exp": "Tư duy khoa học dựa trên dữ liệu, thực nghiệm (A/B testing) và bằng chứng thực tế — không dựa vào quyền lực hay ý kiến cá nhân của lãnh đạo (C)."}, {"id": 17, "exams": [{"exam": "SU26-RE", "num": 17}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "Which of the following is NOT true about Python?", "opts": [{"k": "A", "t": "Python code can run in IPython and Jupyter notebooks"}, {"k": "B", "t": "Python allows for the inclusion of comments and pseudocode to better organize code"}, {"k": "C", "t": "Users can save .py files with an editor then subsequently execute them from the command line"}, {"k": "D", "t": "Base Python automatically parallelizes processing across cores when multiple cores are available"}, {"k": "E", "t": "Python allows users to save multiple functions in a .py file then import those functions in a different file"}], "ans": ["D"], "exp": "Base Python KHÔNG tự động chạy song song đa nhân (do giới hạn GIL); lập trình viên phải chủ động dùng multiprocessing, joblib, Dask hoặc các thư viện C/Cython."}, {"id": 18, "exams": [{"exam": "SU26-RE", "num": 18}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "If you were to munge the data into a pandas.DataFrame which of the following would describe a reasonable goal for the cleaning process?", "opts": [{"k": "A", "t": "customer on the rows and items like total_sales, name, most_bought on the columns"}, {"k": "B", "t": "daily revenue on the rows items like customer_name and total on the columns"}, {"k": "C", "t": "transactions on the rows and items like customer_name and item_id on the columns"}, {"k": "D", "t": "None of the correct answer"}], "ans": ["C"], "exp": "Mục tiêu làm sạch dữ liệu là giữ mức chi tiết nguyên bản (granular): mỗi hàng là một giao dịch (transaction) và các cột là thuộc tính (customer_name, item_id...)."}, {"id": 19, "exams": [{"exam": "SU26-RE", "num": 19}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "Gaussian distribution: Assume scores have mean = 50% and std = 20%. What is the probability of observing a score >= 80? Complete the Python function:\n```python\nimport scipy.stats as stats\ndef gaussian_distribution(loc_val, scale_val, cdf_val):\n    # Code here?\n    return probability\n```", "opts": [{"k": "A", "t": "probability = 1 - stats.norm.cdf(cdf_val, loc=loc_val, scale=scale_val)"}, {"k": "B", "t": "probability = stats.norm.cdf(cdf_val, loc=loc_val, scale=scale_val)"}, {"k": "C", "t": "probability = 1 - stats.cdf(cdf_val, loc=loc_val, scale=scale_val)"}, {"k": "D", "t": "probability = 1 - stats.norm(cdf_val, loc=loc_val, scale=scale_val)"}], "ans": ["A"], "exp": "Hàm stats.norm.cdf(x) tính P(X <= x). Do đó xác suất P(X >= 80) = 1 - stats.norm.cdf(cdf_val, loc=loc_val, scale=scale_val)."}, {"id": 20, "exams": [{"exam": "SU26-RE", "num": 20}, {"exam": "SP26-FE", "num": 4}], "topic": "Business & Process Models", "type": "multi", "selectCount": 3, "q": "Thinking with the lens of the scientific process, what would your next steps be if you wanted to decide where to open the next store for your sled business? (Choose 3 answers)", "opts": [{"k": "A", "t": "Start pulling sales and other data to create a business viability assessment for Vermont"}, {"k": "B", "t": "Gather more data and repeat the snowfall experiment"}, {"k": "C", "t": "Gather different data say snowfall by county and repeat the experiment"}, {"k": "D", "t": "Start a business viability assessment for all three states"}], "ans": ["A", "B", "C"], "exp": "Trong ví dụ khoa học về cửa hàng xe trượt tuyết, bước tiếp theo là đánh giá tính khả thi ở bang tiềm năng nhất (Vermont) hoặc thu thập thêm / thu thập dữ liệu chi tiết hơn theo quận (county) để lặp lại thí nghiệm.", "trap": "Câu CHỌN 3 ĐÁP ÁN (A, B, C) — loại trừ D."}, {"id": 21, "exams": [{"exam": "SU26-RE", "num": 21}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "What is a key advantage of using NoSQL databases?", "opts": [{"k": "A", "t": "They impose a strict schema on data"}, {"k": "B", "t": "They handle messy data better than relational databases"}, {"k": "C", "t": "They are only suitable for small datasets"}, {"k": "D", "t": "They require complex SQL queries"}], "ans": ["B"], "exp": "NoSQL có lược đồ linh hoạt (schema-less), xử lý tốt dữ liệu phi cấu trúc/bán cấu trúc (messy data) hơn CSDL quan hệ truyền thống."}, {"id": 22, "exams": [{"exam": "SU26-RE", "num": 22}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "What percentage of a data scientist's time can be spent on data cleaning?", "opts": [{"k": "A", "t": "10%"}, {"k": "B", "t": "30%"}, {"k": "C", "t": "60%"}, {"k": "D", "t": "90%"}], "ans": ["D"], "exp": "Trong bài giảng IBM, câu hỏi nhấn mạnh từ 'can be spent' — tối đa có thể lên tới 90% thời gian của một Data Scientist dành cho làm sạch và chuẩn bị dữ liệu.", "trap": "Dễ chọn nhầm 60% nếu không nhớ slide IBM ghi 'up to 90%'."}, {"id": 23, "exams": [{"exam": "SU26-RE", "num": 23}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "Though the emphasis may change, which two elements are both essential and common to all three process models we talked about?", "opts": [{"k": "A", "t": "prediction, recommendation"}, {"k": "B", "t": "data mining, data cleaning"}, {"k": "C", "t": "resolve the business question, feedback loops"}, {"k": "D", "t": "testing, model deployment"}], "ans": ["C"], "exp": "Cả 3 mô hình quy trình (CRISP-DM, OSEMN, Design Thinking / IBM AI Workflow) đều có 2 điểm cốt lõi chung: giải quyết bài toán kinh doanh và các vòng lặp phản hồi (feedback loops)."}, {"id": 24, "exams": [{"exam": "SU26-RE", "num": 24}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "In the OSEMN framework, what does the \"S\" stand for?", "opts": [{"k": "A", "t": "Scrubbing"}, {"k": "B", "t": "Sampling"}, {"k": "C", "t": "Structuring"}, {"k": "D", "t": "Storing"}], "ans": ["A"], "exp": "OSEMN viết tắt của: Obtain (Thu thập) – Scrub (Làm sạch / Scrubbing) – Explore (Khám phá) – Model (Mô hình hóa) – iNterpret (Diễn giải)."}, {"id": 25, "exams": [{"exam": "SU26-RE", "num": 25}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "Which tool can help you scale your analysis with such massive data sources?", "opts": [{"k": "A", "t": "Dask"}, {"k": "B", "t": "CSV application"}, {"k": "C", "t": "Visual Studio Code"}, {"k": "D", "t": "Database"}, {"k": "E", "t": "Pycharm"}], "ans": ["A"], "exp": "Dask là thư viện tính toán song song trong Python giúp mở rộng Pandas/NumPy/Scikit-learn cho các tập dữ liệu lớn vượt quá RAM."}, {"id": 26, "exams": [{"exam": "SU26-RE", "num": 26}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "Which of the following model is not an example of an ensemble approach to learning?", "opts": [{"k": "A", "t": "Decision tree"}, {"k": "B", "t": "Random forest"}, {"k": "C", "t": "Boosting"}, {"k": "D", "t": "Model stacking"}, {"k": "E", "t": "Gradient boosting"}], "ans": ["A"], "exp": "Decision tree là mô hình đơn lẻ (base learner). Random forest, Boosting, Stacking và Gradient boosting đều là phương pháp tổng hợp (ensemble)."}, {"id": 27, "exams": [{"exam": "SU26-RE", "num": 27}, {"exam": "SP26-FE", "num": 39}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "If you have data with a large number of features and you are sure that it will take some time to train and tune the model, which approach is LEAST likely to result in a speed improvement during grid-searching?", "opts": [{"k": "A", "t": "In your pipeline use variance thresholding to limit the number of features"}, {"k": "B", "t": "Use the Shuffle and split form of cross-validation"}, {"k": "C", "t": "Use a randomized grid search form of cross validation"}, {"k": "D", "t": "Randomly subset the data"}, {"k": "E", "t": "Use PCA to reduce the dimensionality of the data before training"}], "ans": ["B"], "exp": "Shuffle and split chỉ là một chiến lược chia tập train/val cho cross-validation chứ không làm giảm số chiều, số mẫu hay số tổ hợp siêu tham số, nên ít khả năng tăng tốc grid search nhất."}, {"id": 28, "exams": [{"exam": "SU26-RE", "num": 28}], "topic": "NLP, CV & IBM Watson", "type": "tf", "selectCount": 1, "q": "The Watson Visual Recognition service can only be accessed using an API key via Python or curl.", "opts": [{"k": "A", "t": "True"}, {"k": "B", "t": "False"}], "ans": ["B"], "exp": "Sai (False). Watson Visual Recognition hỗ trợ nhiều SDK ngôn ngữ khác (Node.js, Java, Go, Swift...) cũng như giao diện web Watson Studio."}, {"id": 29, "exams": [{"exam": "SU26-RE", "num": 29}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "What does RMSE stand for?", "opts": [{"k": "A", "t": "Root Mean Square Error"}, {"k": "B", "t": "Relative Mean Squared Error"}, {"k": "C", "t": "Random Mean Square Evaluation"}, {"k": "D", "t": "Root Mean Squared Evaluation"}], "ans": ["A"], "exp": "RMSE là viết tắt của Root Mean Square Error — căn bậc hai của trung bình bình phương sai số, thước đo phổ biến cho bài toán hồi quy."}, {"id": 30, "exams": [{"exam": "SU26-RE", "num": 30}, {"exam": "SP26-FE", "num": 16}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "Which of the following is NOT a component of the confusion matrix?", "opts": [{"k": "A", "t": "True Negatives (TN)"}, {"k": "B", "t": "False Positives (FP)"}, {"k": "C", "t": "True Positives (TP)"}, {"k": "D", "t": "Average Score (AS)"}, {"k": "E", "t": "False Negatives (FN)"}], "ans": ["D"], "exp": "Ma trận nhầm lẫn (Confusion Matrix) gồm 4 thành phần: TP, TN, FP, FN. Không có Average Score (AS)."}, {"id": 31, "exams": [{"exam": "SU26-RE", "num": 31}], "topic": "ML, Metrics & Stats", "type": "multi", "selectCount": 3, "q": "In supervised learning, what is the term for the process of adjusting model parameters based on training data? (Choose 3 answers)", "opts": [{"k": "A", "t": "Learning"}, {"k": "B", "t": "Estimation"}, {"k": "C", "t": "Model Fitting"}, {"k": "D", "t": "Labeling"}], "ans": ["A", "B", "C"], "exp": "Quá trình điều chỉnh tham số mô hình từ dữ liệu huấn luyện được gọi tương đương là Learning, Estimation (ước lượng tham số) hoặc Model Fitting. Labeling là gán nhãn dữ liệu trước khi học.", "trap": "Câu CHỌN 3 ĐÁP ÁN (A, B, C)."}, {"id": 32, "exams": [{"exam": "SU26-RE", "num": 32}, {"exam": "SP26-FE", "num": 1}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "What is the purpose of the classification_report in sklearn?", "opts": [{"k": "A", "t": "To visualize data"}, {"k": "B", "t": "To summarize model performance"}, {"k": "C", "t": "To preprocess data"}, {"k": "D", "t": "To train a model"}], "ans": ["B"], "exp": "classification_report tạo bảng tóm tắt các chỉ số hiệu năng phân loại chính (precision, recall, f1-score, support) cho từng lớp."}, {"id": 33, "exams": [{"exam": "SU26-RE", "num": 33}, {"exam": "SP26-FE", "num": 48}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "Which of the following classifiers is inherently designed for multiclass classification?", "opts": [{"k": "A", "t": "Linear Regression"}, {"k": "B", "t": "Naïve Bayes"}, {"k": "C", "t": "K-Means Clustering"}, {"k": "D", "t": "Decision Trees (in binary mode)"}], "ans": ["B"], "exp": "Naïve Bayes tính trực tiếp xác suất hậu nghiệm cho mọi lớp nên hỗ trợ tự nhiên phân loại đa lớp (multiclass). Linear Regression là hồi quy, K-Means là phân cụm."}, {"id": 34, "exams": [{"exam": "SU26-RE", "num": 34}], "topic": "Deep Learning", "type": "single", "selectCount": 1, "q": "A simple CNN that runs on all ten classes and uses all of the data obtains approximately what level of accuracy?", "opts": [{"k": "A", "t": "62-77%"}, {"k": "B", "t": "78-83%"}, {"k": "C", "t": "84-89%"}, {"k": "D", "t": "90-94%"}, {"k": "E", "t": "95-99%"}], "ans": ["E"], "exp": "Trong bài lab CNN (tập MNIST 10 lớp chữ số viết tay) của khóa học, một mạng CNN đơn giản chạy trên toàn bộ dữ liệu đạt độ chính xác xấp xỉ 95–99%.", "trap": "Câu nhớ kết quả bài lab CNN (MNIST)."}, {"id": 35, "exams": [{"exam": "SU26-RE", "num": 35}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "What type of supervised learning is used when predicting a real-valued outcome?", "opts": [{"k": "A", "t": "Classification"}, {"k": "B", "t": "Regression"}, {"k": "C", "t": "Clustering"}, {"k": "D", "t": "Reinforcement Learning"}], "ans": ["B"], "exp": "Dự đoán giá trị thực liên tục (real-valued outcome) là bài toán Hồi quy (Regression)."}, {"id": 36, "exams": [{"exam": "SU26-RE", "num": 36}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "What is the primary purpose of the pyplot module in Matplotlib?", "opts": [{"k": "A", "t": "To create complex web applications"}, {"k": "B", "t": "To provide a functional interface for simple interactive use"}, {"k": "C", "t": "To manage data storage"}, {"k": "D", "t": "To perform statistical analysis"}], "ans": ["B"], "exp": "matplotlib.pyplot cung cấp giao diện dạng hàm (tương tự MATLAB) để vẽ biểu đồ tương tác nhanh chóng và đơn giản."}, {"id": 37, "exams": [{"exam": "SU26-RE", "num": 37}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "Which of the following is NOT an example of assumption that you work with when making probability statements about a sample of data?", "opts": [{"k": "A", "t": "That there is an underlying population that your sample comes from"}, {"k": "B", "t": "That the population follows an assumed probability distribution"}, {"k": "C", "t": "That the observations in your sample are independent and identically distributed"}, {"k": "D", "t": "That random variables represent the possible values that the data can take"}, {"k": "E", "t": "That the probability statement applies to one observation at a time in a data set"}], "ans": ["E"], "exp": "Phát biểu xác suất thống kê áp dụng cho phân phối/tổng thể hoặc thống kê mẫu (sample statistics), KHÔNG phải giả định chỉ áp dụng cho từng quan sát riêng lẻ."}, {"id": 38, "exams": [{"exam": "SU26-RE", "num": 38}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Which of the following is NOT a feature of Plotly?", "opts": [{"k": "A", "t": "Creating interactive plots"}, {"k": "B", "t": "Accessing from a Python notebook"}, {"k": "C", "t": "Generating static images only"}, {"k": "D", "t": "Offering unique chart types like contour plots"}], "ans": ["C"], "exp": "Thế mạnh nổi bật của Plotly là biểu đồ tương tác (zoom, hover, pan), KHÔNG phải chỉ tạo ảnh tĩnh."}, {"id": 39, "exams": [{"exam": "SU26-RE", "num": 39}, {"exam": "SP26-FE", "num": 34}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "What will the management team want to know after the sales data is released?", "opts": [{"k": "A", "t": "The number of products sold"}, {"k": "B", "t": "If the teams are well-optimized based on historical sales data"}, {"k": "C", "t": "The marketing budget for each team"}, {"k": "D", "t": "The demographics of the customers"}], "ans": ["B"], "exp": "Trong tình huống kinh doanh của khóa học, ban lãnh đạo muốn biết các đội ngũ có đang được tối ưu tốt dựa trên dữ liệu doanh số lịch sử hay không."}, {"id": 40, "exams": [{"exam": "SU26-RE", "num": 40}, {"exam": "SP26-FE", "num": 26}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "There are many ways to carry out statistical inference. Which one method of the following is NOT used to compute estimates in the context of statistical inference.", "opts": [{"k": "A", "t": "Null Hypothesis Significance Testing (NHST)"}, {"k": "B", "t": "Maximum Likelihood Estimation (MLE)"}, {"k": "C", "t": "Markov Chain Monte Carlo (MCMC)"}, {"k": "D", "t": "Expectation Maximization (EM)"}, {"k": "E", "t": "Simulation via Permutations"}], "ans": ["A"], "exp": "NHST dùng để kiểm định giả thuyết (bác bỏ/không bác bỏ H0 qua p-value), còn MLE, MCMC, EM và Simulation dùng để ước lượng tham số/phân phối."}, {"id": 41, "exams": [{"exam": "SU26-RE", "num": 41}, {"exam": "SP26-FE", "num": 50}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "Which command is used to install the Watson Developer Cloud Python SDK?", "opts": [{"k": "A", "t": "pip install ibm-watson"}, {"k": "B", "t": "pip install --upgrade ibm-watson"}, {"k": "C", "t": "install ibm-watson"}, {"k": "D", "t": "upgrade ibm-watson"}], "ans": ["A"], "exp": "Lệnh cài đặt gói Watson Python SDK là `pip install ibm-watson` (lưu ý: `--upgrade` dùng để nâng cấp, key đề chọn A)."}, {"id": 42, "exams": [{"exam": "SU26-RE", "num": 42}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "Which of the following is not a valid way to pass parameter to a Spark MLlib model?", "opts": [{"k": "A", "t": "Pass a pickle file when the model is declared"}, {"k": "B", "t": "Set the named parameters directly when the model is declared"}, {"k": "C", "t": "Pass a ParamMap to the .fit() method of the model"}, {"k": "D", "t": "Create a ParamMap, update it then pass it to a .fit() method of the model"}, {"k": "E", "t": "Pass a ParamMap to the .fit() method of a pipeline"}], "ans": ["A"], "exp": "Spark MLlib không nhận file pickle để truyền siêu tham số khi khởi tạo model; nó dùng named arguments hoặc ParamMap."}, {"id": 43, "exams": [{"exam": "SU26-RE", "num": 43}, {"exam": "SP26-FE", "num": 38}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "Which of the following is a common challenge when optimizing code for machine learning models?", "opts": [{"k": "A", "t": "Lack of available data"}, {"k": "B", "t": "Difficulty in improving training time for large models"}, {"k": "C", "t": "Inability to use multiple GPUs"}, {"k": "D", "t": "Limited programming languages available"}], "ans": ["B"], "exp": "Thách thức phổ biến khi tối ưu hóa mã ML là rất khó cải thiện đáng kể thời gian huấn luyện (training time) đối với các mô hình lớn."}, {"id": 44, "exams": [{"exam": "SU26-RE", "num": 44}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "What is one way to optimize model training in scikit-learn?", "opts": [{"k": "A", "t": "Increase the number of features"}, {"k": "B", "t": "Use the njobs argument"}, {"k": "C", "t": "Decrease the dataset size"}, {"k": "D", "t": "Avoid using any optimization algorithms"}], "ans": ["B"], "exp": "Tham số `n_jobs` (vd: `n_jobs=-1`) cho phép scikit-learn tận dụng nhiều lõi CPU song song khi huấn luyện hoặc chạy GridSearchCV."}, {"id": 45, "exams": [{"exam": "SU26-RE", "num": 45}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "In the context of machine learning, why is Docker important?", "opts": [{"k": "A", "t": "It simplifies data visualization"}, {"k": "B", "t": "It provides a standard environment for model deployment"}, {"k": "C", "t": "It eliminates the need for coding"}, {"k": "D", "t": "It is used for data storage"}], "ans": ["B"], "exp": "Docker đóng gói code, thư viện và cấu hình thành container đồng nhất, đảm bảo môi trường triển khai model nhất quán giữa dev và production."}, {"id": 46, "exams": [{"exam": "SU26-RE", "num": 46}, {"exam": "SP26-FE", "num": 47}], "topic": "Docker, K8s & MLOps", "type": "tf", "selectCount": 1, "q": "Docker images are the basis of containers. It is possible to pull an image from the registry and ask the Docker client to run a container based on that image. Some images are official while many others are user defined.", "opts": [{"k": "A", "t": "True"}, {"k": "B", "t": "False"}], "ans": ["A"], "exp": "Đúng (True). Docker image là bản thiết kế để tạo container; ta có thể pull image chính thức (official) hoặc do cộng đồng tạo từ registry (Docker Hub)."}, {"id": 47, "exams": [{"exam": "SU26-RE", "num": 47}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "Which type of recommender system is readily available in Spark Machine learning?", "opts": [{"k": "A", "t": "Utility-based recommender systems"}, {"k": "B", "t": "Collaborative-based recommender systems"}, {"k": "C", "t": "Content-based recommender systems"}, {"k": "D", "t": "Hybrid recommender systems"}, {"k": "E", "t": "Demographics-based recommender systems"}], "ans": ["B"], "exp": "Spark MLlib tích hợp sẵn thuật toán ALS (Alternating Least Squares) cho hệ gợi ý lọc cộng tác (Collaborative-based recommender systems)."}, {"id": 48, "exams": [{"exam": "SU26-RE", "num": 48}, {"exam": "SP26-FE", "num": 24}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What is the community package of the Docker Engine called?", "opts": [{"k": "A", "t": "docker-io"}, {"k": "B", "t": "docker-ce"}, {"k": "C", "t": "docker-compose"}, {"k": "D", "t": "docker-toolbox"}], "ans": ["B"], "exp": "Gói cộng đồng (Community Edition) của Docker Engine có tên là `docker-ce`."}, {"id": 49, "exams": [{"exam": "SU26-RE", "num": 49}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Which of the following is least likely to be a use case for Docker containers?", "opts": [{"k": "A", "t": "Microservices: many loosely coupled and independently deployable services"}, {"k": "B", "t": "DevOps/Data Engineers use containers as a common platform for many teams"}, {"k": "C", "t": "Avoid install overhead with a Spark environment"}, {"k": "D", "t": "Hybrid, multi-cloud portability for a machine learning model"}, {"k": "E", "t": "Replacement for a standard virtual machine"}], "ans": ["E"], "exp": "Container dùng chung kernel của hệ điều hành host nên nhẹ và phù hợp microservices/portability, KHÔNG nhằm thay thế hoàn toàn máy ảo (VM) tiêu chuẩn."}, {"id": 50, "exams": [{"exam": "SU26-RE", "num": 50}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Which of the following is a key benefit of using Docker?", "opts": [{"k": "A", "t": "It requires more resources than virtual machines"}, {"k": "B", "t": "It allows for easier deployment of applications"}, {"k": "C", "t": "It is only suitable for small applications"}, {"k": "D", "t": "It does not support multiple applications"}], "ans": ["B"], "exp": "Lợi ích cốt lõi của Docker là giúp đóng gói và triển khai ứng dụng dễ dàng, nhất quán và tốn ít tài nguyên hơn VM."}, {"id": 51, "exams": [{"exam": "SP26-FE", "num": 2}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "In the script example-spark-submit.sh, what does the #!/bin/bash line indicate?", "opts": [{"k": "A", "t": "It specifies the script's name"}, {"k": "B", "t": "It indicates the script is written in Python"}, {"k": "C", "t": "It tells the system to use the Bash shell to execute the script"}, {"k": "D", "t": "It is a comment and has no effect"}], "ans": ["C"], "exp": "`#!/bin/bash` là dòng shebang ở đầu shell script, báo cho hệ điều hành dùng trình thông dịch Bash để thực thi tệp."}, {"id": 52, "exams": [{"exam": "SP26-FE", "num": 3}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "In the context of NLP, what does sentiment analysis refer to?", "opts": [{"k": "A", "t": "Analyzing the structure of sentences"}, {"k": "B", "t": "Determining the emotional tone behind a series of words"}, {"k": "C", "t": "Translating text from one language to another"}, {"k": "D", "t": "Summarizing large documents"}], "ans": ["B"], "exp": "Sentiment analysis (phân tích cảm xúc) xác định sắc thái tình cảm (tích cực, tiêu cực, trung tính) đằng sau văn bản."}, {"id": 53, "exams": [{"exam": "SP26-FE", "num": 5}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "Processing the corpus with the provided lemmatize_document reduces the total number of tokens to what percentage of the original?", "opts": [{"k": "A", "t": "10-15%"}, {"k": "B", "t": "20-35%"}, {"k": "C", "t": "45-50%"}, {"k": "D", "t": "70-75%"}, {"k": "E", "t": "85-95%"}], "ans": ["C"], "exp": "Trong bài lab NLP của khóa IBM AI Workflow, hàm `lemmatize_document` (lọc stopwords, dấu câu và chuẩn hóa từ gốc) giảm tổng số token xuống khoảng 45–50% so với bản gốc.", "trap": "Câu nhớ kết quả bài lab NLP."}, {"id": 54, "exams": [{"exam": "SP26-FE", "num": 6}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "What is the first step in setting up the Watson Developer Cloud Python SDK?", "opts": [{"k": "A", "t": "Install the SDK"}, {"k": "B", "t": "Create an IBM Cloud account"}, {"k": "C", "t": "Create a resource for Natural Language Understanding"}, {"k": "D", "t": "Download the tutorial files"}], "ans": ["B"], "exp": "Bước đầu tiên trước khi tạo dịch vụ hay lấy API key là tạo tài khoản IBM Cloud."}, {"id": 55, "exams": [{"exam": "SP26-FE", "num": 7}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "When you worked on model deployment case study, which modification to the ALS algorithm had the largest effect on model performance?", "opts": [{"k": "A", "t": "The explicit training vs implicit training comparison"}, {"k": "B", "t": "The lambda or regularization parameter"}, {"k": "C", "t": "The epsilon or scale parameter"}, {"k": "D", "t": "The l1 vs l2 comparison"}], "ans": ["A"], "exp": "Trong case study Spark ALS, việc chuyển đổi giữa huấn luyện explicit feedback và implicit feedback tạo ra thay đổi lớn nhất lên hiệu năng mô hình.", "trap": "Câu nhớ kết quả case study Spark ALS."}, {"id": 56, "exams": [{"exam": "SP26-FE", "num": 8}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "When you compiled the JSON files into a single DataFrame or NumPy array, about how many days did the entire range of dates span?", "opts": [{"k": "A", "t": "400"}, {"k": "B", "t": "450"}, {"k": "C", "t": "500"}, {"k": "D", "t": "600"}, {"k": "E", "t": "650"}], "ans": ["D"], "exp": "Tập dữ liệu JSON giao dịch của AAVAIL Capstone trải dài từ cuối tháng 11/2017 đến cuối tháng 7/2019 (~607 ngày, gần nhất là 600).", "trap": "Câu nhớ số liệu bài lab AAVAIL Capstone."}, {"id": 57, "exams": [{"exam": "SP26-FE", "num": 9}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Which library in Python is commonly used for reading and writing CSV files?", "opts": [{"k": "A", "t": "NumPy"}, {"k": "B", "t": "Matplotlib"}, {"k": "C", "t": "Pandas"}, {"k": "D", "t": "SciPy"}], "ans": ["C"], "exp": "Pandas (`pd.read_csv`, `df.to_csv`) là thư viện chuẩn và phổ biến nhất trong Python để đọc/ghi dữ liệu bảng CSV."}, {"id": 58, "exams": [{"exam": "SP26-FE", "num": 11}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Which Python package can be used to estimate test coverage?", "opts": [{"k": "A", "t": "unittest"}, {"k": "B", "t": "coverage"}, {"k": "C", "t": "pytest"}, {"k": "D", "t": "flask"}], "ans": ["B"], "exp": "Gói `coverage` (coverage.py) đo lường tỷ lệ phần trăm mã nguồn đã được thực thi bởi bộ kiểm thử."}, {"id": 59, "exams": [{"exam": "SP26-FE", "num": 12}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "What is the primary purpose of documenting your data before starting a project?", "opts": [{"k": "A", "t": "To impress stakeholders"}, {"k": "B", "t": "To streamline the modeling process and ensure data quality"}, {"k": "C", "t": "To increase project costs"}, {"k": "D", "t": "To avoid using Python"}], "ans": ["B"], "exp": "Tài liệu hóa nguồn dữ liệu, lược đồ và giả định giúp hợp lý hóa quy trình xây dựng mô hình và đảm bảo chất lượng dữ liệu."}, {"id": 60, "exams": [{"exam": "SP26-FE", "num": 13}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "What is a common issue with using accuracy as a metric for imbalanced classes?", "opts": [{"k": "A", "t": "It is always accurate."}, {"k": "B", "t": "It can be misleading."}, {"k": "C", "t": "It is the only metric available."}, {"k": "D", "t": "It does not consider false positives."}], "ans": ["B"], "exp": "Với dữ liệu mất cân bằng lớp (vd: 99% lớp âm), mô hình đoán toàn bộ là lớp âm vẫn đạt 99% accuracy nên chỉ số này rất dễ gây hiểu nhầm (misleading)."}, {"id": 61, "exams": [{"exam": "SP26-FE", "num": 14}], "topic": "ML, Metrics & Stats", "type": "tf", "selectCount": 1, "q": "The decision tree base models in random forests individually have high bias and low variance.", "opts": [{"k": "A", "t": "True"}, {"k": "B", "t": "False"}], "ans": ["B"], "exp": "Sai (False). Ngược lại: từng cây quyết định sâu trong Random Forest có **low bias và high variance**; Random Forest dùng bagging để giảm variance.", "trap": "Bẫy đảo ngược: cây đơn lẻ là Low Bias / High Variance."}, {"id": 62, "exams": [{"exam": "SP26-FE", "num": 15}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Which country had the most total revenue when you summed across all purchases?", "opts": [{"k": "A", "t": "Singapore"}, {"k": "B", "t": "United Kingdom"}, {"k": "C", "t": "USA"}, {"k": "D", "t": "EIRE"}, {"k": "E", "t": "Germany"}], "ans": ["B"], "exp": "Trong bộ dữ liệu giao dịch AAVAIL Capstone, United Kingdom (Vương quốc Anh) chiếm tỷ trọng tổng doanh thu lớn nhất vượt trội.", "trap": "Câu nhớ kết quả EDA bài lab AAVAIL Capstone."}, {"id": 63, "exams": [{"exam": "SP26-FE", "num": 17}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Docker containers run a private file system that is isolated from the host and other containers. What is the suggested way to access notebooks and scripts from within the container?", "opts": [{"k": "A", "t": "tmpfs mount"}, {"k": "B", "t": "use a named pipe"}, {"k": "C", "t": "bind mounts"}, {"k": "D", "t": "GitHub"}, {"k": "E", "t": "volumes"}], "ans": ["C"], "exp": "Trong khóa học IBM, **bind mounts** (gắn thư mục trực tiếp trên máy host vào container) là cách được khuyến nghị để chỉnh sửa và chạy notebooks/scripts cục bộ từ trong container.", "trap": "Dễ phân vân giữa bind mounts (C) và volumes (E): volumes dùng cho dữ liệu bền vững do Docker quản lý, bind mounts dùng để chia sẻ code/notebooks từ host."}, {"id": 64, "exams": [{"exam": "SP26-FE", "num": 18}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "When you use Watson Services like Watson Natural Language Understanding via the Python SDK, what are the three items that need to be saved? These items are generally saved on a local machine and included in scripts and notebooks as imported variables.", "opts": [{"k": "A", "t": "service version, service API key, service JSON map"}, {"k": "B", "t": "service URL, service JSON map, service API key"}, {"k": "C", "t": "service API key, service version, service URL"}, {"k": "D", "t": "service version, service IAMAuthenticator, service URL"}, {"k": "E", "t": "service API key, service URL, service IAMAuthenticator"}], "ans": ["C"], "exp": "Ba thông số cấu hình cần lưu để khởi tạo Watson NLU client qua Python SDK là: `service API key`, `service version` và `service URL`."}, {"id": 65, "exams": [{"exam": "SP26-FE", "num": 19}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "For given input lists: a,b,c and 1,2,3. Create a dictionary from two input lists:", "opts": [{"k": "A", "t": "def make_dict(lst1,lst2): res = {} for key,value in zip(lst1,lst2): res[key]= value return res"}, {"k": "B", "t": "def make_dict(lst1,lst2): res = {} res[lst1]= lst2 return res"}, {"k": "C", "t": "def make_dict(lst1,lst2): res = {} for key,value in (lst1,lst2): res[key]= value return res"}, {"k": "D", "t": "def make_dict(lst1,lst2): res = [] for key,value in zip(lst1,lst2): res[key]= value return res"}], "ans": ["A"], "exp": "Khởi tạo dict rỗng `res = {}` và dùng `zip(lst1, lst2)` để ghép từng cặp `(key, value)` tương ứng. (D sai vì `res = []` là list; C thiếu `zip`)."}, {"id": 66, "exams": [{"exam": "SP26-FE", "num": 21}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Which of the following is the least valid statement when it comes to dashboards?", "opts": [{"k": "A", "t": "Dashboards are an easy way to share summaries and findings"}, {"k": "B", "t": "Dashboards have interactive functionality that helps create a rich experience for the user"}, {"k": "C", "t": "Dashboards are generally used after several iterations of the AI workflow"}, {"k": "D", "t": "Dashboards are quick way to create portable simple plots"}, {"k": "E", "t": "Dashboards can be used to tell the story of investigative visualizations"}], "ans": ["D"], "exp": "Xây dựng dashboard đòi hỏi nhiều công sức thiết kế và triển khai, KHÔNG phải cách nhanh để vẽ biểu đồ đơn giản di động (việc đó dùng Matplotlib/Seaborn trong notebook)."}, {"id": 67, "exams": [{"exam": "SP26-FE", "num": 22}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "What is the first stage of the design thinking process?", "opts": [{"k": "A", "t": "Ideate"}, {"k": "B", "t": "Empathize"}, {"k": "C", "t": "Prototype"}, {"k": "D", "t": "Test"}], "ans": ["B"], "exp": "5 giai đoạn của Design Thinking theo thứ tự: **Empathize** → Define → Ideate → Prototype → Test."}, {"id": 68, "exams": [{"exam": "SP26-FE", "num": 23}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Which of the following is NOT a factor that affects the time spent on data cleaning?", "opts": [{"k": "A", "t": "Team experience"}, {"k": "B", "t": "Data quality"}, {"k": "C", "t": "Project requirements"}, {"k": "D", "t": "Company size"}], "ans": ["D"], "exp": "Thời gian làm sạch dữ liệu phụ thuộc trực tiếp vào chất lượng dữ liệu, yêu cầu dự án và kinh nghiệm của nhóm, chứ không trực tiếp phụ thuộc quy mô công ty."}, {"id": 69, "exams": [{"exam": "SP26-FE", "num": 25}], "topic": "Data Ingestion & EDA", "type": "multi", "selectCount": 2, "q": "Sparse matrices can be useful as a target destination for ETL, but what are the main caveats (Choose 2 answers)?", "opts": [{"k": "A", "t": "You cannot convert directly from a numpy array to any of the scipy sparse matrices"}, {"k": "B", "t": "NumPy linear algebra functions generally cannot be called directly"}, {"k": "C", "t": "Saving to disk is not possible directly from a scipy sparse format"}, {"k": "D", "t": "The train test splits need to be performed by hand with scipy sparse matrices"}, {"k": "E", "t": "It is difficult to print to screen scipy sparse matrices directly"}], "ans": ["B", "E"], "exp": "Hai hạn chế chính của SciPy sparse matrix: các hàm đại số tuyến tính chuẩn của NumPy không gọi trực tiếp được (phải dùng `scipy.sparse.linalg`) và rất khó in trực tiếp toàn bộ ma trận ra màn hình.", "trap": "Câu CHỌN 2 ĐÁP ÁN (B, E). Lưu ý: hoàn toàn chuyển được từ NumPy sang sparse, lưu ra đĩa bằng `save_npz` và dùng `train_test_split` bình thường."}, {"id": 70, "exams": [{"exam": "SP26-FE", "num": 27}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What does the term \"trunk\" refer to in the context of Continuous Integration?", "opts": [{"k": "A", "t": "A type of software bug"}, {"k": "B", "t": "The main branch of code where all changes are merged"}, {"k": "C", "t": "A deployment strategy"}, {"k": "D", "t": "A testing framework"}], "ans": ["B"], "exp": "Trong CI (Continuous Integration), 'trunk' (hoặc `main`/`master`) là nhánh mã nguồn chính nơi các lập trình viên thường xuyên tích hợp/merge thay đổi."}, {"id": 71, "exams": [{"exam": "SP26-FE", "num": 28}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Why is granular data preferred over summary level data?", "opts": [{"k": "A", "t": "It is easier to collect"}, {"k": "B", "t": "It allows for more detailed analysis"}, {"k": "C", "t": "It takes less time to process"}, {"k": "D", "t": "It is more visually appealing"}], "ans": ["B"], "exp": "Dữ liệu chi tiết (granular) cho phép phân tích sâu ở nhiều góc độ và luôn có thể tổng hợp (aggregate) lại sau, còn từ dữ liệu đã tóm tắt không thể khôi phục chi tiết."}, {"id": 72, "exams": [{"exam": "SP26-FE", "num": 29}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "When embarking on a data science project, why do you ultimately want to format your data so that it can be housed in something like a Pandas DataFrame or NumPy Array?", "opts": [{"k": "A", "t": "DataFrames/Arrays most closely resemble tables in relational databases."}, {"k": "B", "t": "DataFrames/Arrays are the only structures in Python capable of holding significant amounts of data."}, {"k": "C", "t": "Nearly all modeling algorithms take input data in a tabular format analogous to format of DataFrames/Arrays."}, {"k": "D", "t": "All of the answers"}], "ans": ["C"], "exp": "Hầu hết các thuật toán mô hình hóa ML đều nhận đầu vào dạng ma trận/bảng (tabular) tương ứng với DataFrame hoặc NumPy Array. (B sai vì Python còn có list, dict, Dask, PyArrow...)."}, {"id": 73, "exams": [{"exam": "SP26-FE", "num": 30}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "Which process model is known for its open standard and has been around since 1996?", "opts": [{"k": "A", "t": "OSEMN"}, {"k": "B", "t": "CRISP-DM"}, {"k": "C", "t": "Design Thinking"}, {"k": "D", "t": "Agile"}], "ans": ["B"], "exp": "CRISP-DM (Cross-Industry Standard Process for Data Mining) ra đời năm 1996 và là chuẩn mở phổ biến nhất cho khai phá dữ liệu."}, {"id": 74, "exams": [{"exam": "SP26-FE", "num": 31}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "What is a key principle of design thinking mentioned in the course?", "opts": [{"k": "A", "t": "Data collection"}, {"k": "B", "t": "Observation and Reflection"}, {"k": "C", "t": "Rapid prototyping"}, {"k": "D", "t": "User testing"}], "ans": ["B"], "exp": "Vòng lặp Design Thinking của IBM nhấn mạnh nguyên tắc cốt lõi là Quan sát và Chiêm nghiệm (Observe, Reflect, Make)."}, {"id": 75, "exams": [{"exam": "SP26-FE", "num": 32}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Which method is recommended for handling missing values in numerical data?", "opts": [{"k": "A", "t": "Convert missing values to a flag"}, {"k": "B", "t": "Use imputation techniques"}, {"k": "C", "t": "Delete the entire dataset"}, {"k": "D", "t": "Replace with a random value"}], "ans": ["B"], "exp": "Với dữ liệu số bị thiếu, phương pháp khuyến nghị là dùng kỹ thuật điền khuyết (imputation: mean, median, KNN imputer...)."}, {"id": 76, "exams": [{"exam": "SP26-FE", "num": 35}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "What is the primary purpose of dimensionality reduction in data science?", "opts": [{"k": "A", "t": "To increase the number of features"}, {"k": "B", "t": "To simplify models and reduce computation time"}, {"k": "C", "t": "To eliminate all data points"}, {"k": "D", "t": "To create more complex models"}], "ans": ["B"], "exp": "Giảm chiều dữ liệu (PCA, NMF, feature selection...) giúp đơn giản hóa mô hình, giảm nhiễu/overfitting và rút ngắn thời gian tính toán."}, {"id": 77, "exams": [{"exam": "SP26-FE", "num": 36}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "In the context of the AI workflow presented in these materials which of the following is not an example of a valid feedback loop?", "opts": [{"k": "A", "t": "Trying different data transformations on a given model"}, {"k": "B", "t": "Returning to the data collection stage from transformations to reduce the number of transforms"}, {"k": "C", "t": "Performing EDA on the data after a model has been deployed and data have been logged"}, {"k": "D", "t": "Moving from the business opportunity and data collection to model iteration"}, {"k": "E", "t": "Returning to discuss the business opportunity after a model has been deployed"}], "ans": ["D"], "exp": "Đi thẳng từ business opportunity & data collection sang model iteration (bỏ qua EDA/biến đổi dữ liệu) là đi tắt tiến tới, không phải vòng lặp phản hồi hợp lệ."}, {"id": 78, "exams": [{"exam": "SP26-FE", "num": 37}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "What is a key reason for using existing NLP APIs instead of building models from scratch?", "opts": [{"k": "A", "t": "They are always more accurate"}, {"k": "B", "t": "They require less time and resources"}, {"k": "C", "t": "They are easier to understand"}, {"k": "D", "t": "They eliminate the need for data"}], "ans": ["B"], "exp": "Các NLP API có sẵn (như Watson NLU) đã được huấn luyện sẵn trên tập dữ liệu lớn, giúp tiết kiệm đáng kể thời gian và chi phí phát triển."}, {"id": 79, "exams": [{"exam": "SP26-FE", "num": 40}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "Which Python package supports spawning processes for code optimization?", "opts": [{"k": "A", "t": "threading"}, {"k": "B", "t": "subprocess"}, {"k": "C", "t": "multiprocessing"}, {"k": "D", "t": "numpy"}], "ans": ["C"], "exp": "`multiprocessing` cho phép tạo nhiều tiến trình (processes) độc lập trong Python để vượt qua GIL và chạy song song trên nhiều lõi CPU."}, {"id": 80, "exams": [{"exam": "SP26-FE", "num": 41}], "topic": "Deep Learning", "type": "single", "selectCount": 1, "q": "Which of the following neural network architectures are most-commonly used for time-series analysis?", "opts": [{"k": "A", "t": "Multi-layer perceptron"}, {"k": "B", "t": "Recurrent neural networks"}, {"k": "C", "t": "Transfer learning"}, {"k": "D", "t": "Convolutional neural network"}, {"k": "E", "t": "Autoencoders"}], "ans": ["B"], "exp": "Recurrent Neural Networks (RNN, bao gồm LSTM/GRU) được thiết kế chuyên biệt cho dữ liệu tuần tự và chuỗi thời gian (time-series)."}, {"id": 81, "exams": [{"exam": "SP26-FE", "num": 42}], "topic": "ML, Metrics & Stats", "type": "tf", "selectCount": 1, "q": "A decision tree classifier is useful as a model for the AAVAIL subscriber churn data.", "opts": [{"k": "A", "t": "True"}, {"k": "B", "t": "False"}], "ans": ["A"], "exp": "Đúng (True). Bài toán dự đoán rời bỏ (subscriber churn) là phân loại nhị phân trên dữ liệu bảng nên Decision Tree Classifier rất phù hợp làm baseline dễ giải thích."}, {"id": 82, "exams": [{"exam": "SP26-FE", "num": 43}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "What is the purpose of profiling in code optimization?", "opts": [{"k": "A", "t": "To write new algorithms from scratch"}, {"k": "B", "t": "To identify which parts of the code are bottlenecks"}, {"k": "C", "t": "To increase the number of processor cores"}, {"k": "D", "t": "To reduce the amount of data used"}], "ans": ["B"], "exp": "Profiling (vd: cProfile, line_profiler) đo thời gian/bộ nhớ thực thi từng hàm để tìm ra chính xác điểm nghẽn (bottlenecks) trước khi tối ưu."}, {"id": 83, "exams": [{"exam": "SP26-FE", "num": 44}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "What type of data structures are used as standardized input to the interfaces in scikit-learn?", "opts": [{"k": "A", "t": "Lists and dictionaries"}, {"k": "B", "t": "DataFrames and Series"}, {"k": "C", "t": "NumPy arrays and SciPy sparse matrices"}, {"k": "D", "t": "Strings and tuples"}], "ans": ["C"], "exp": "Đầu vào chuẩn hóa (standardized input) bên trong các giao diện scikit-learn là NumPy arrays và SciPy sparse matrices."}, {"id": 84, "exams": [{"exam": "SP26-FE", "num": 45}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Which command-line tool is used to interact with the Kubernetes API?", "opts": [{"k": "A", "t": "Kubelet"}, {"k": "B", "t": "Kube CTL"}, {"k": "C", "t": "Docker"}, {"k": "D", "t": "Helm"}], "ans": ["B"], "exp": "Kube CTL (`kubectl`) là công cụ dòng lệnh để tương tác với Kubernetes API server. (Lặp ý với SP26-FE #20 và SU26-RE #10)."}, {"id": 85, "exams": [{"exam": "SP26-FE", "num": 46}], "topic": "Docker, K8s & MLOps", "type": "tf", "selectCount": 1, "q": "A Kubernetes pod can contain multiple kubernetes deployments.", "opts": [{"k": "A", "t": "True"}, {"k": "B", "t": "False"}], "ans": ["B"], "exp": "Sai (False). Ngược lại: một Deployment quản lý nhiều Pods, còn một Pod chỉ chứa một hoặc nhiều containers."}, {"id": 86, "exams": [{"exam": "SU26-FE", "num": 1}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "A data scientist at Company Z sorted survey responses by Product 1 or Product 2 and compiled their ages (`p1_ages`, `p2_ages`, n=25 each). Which hypothesis test is most appropriate for testing: 'There is no age difference, on average, between the users of product 1 and the users of product 2'?", "opts": [{"k": "A", "t": "A 1-sample t-test"}, {"k": "B", "t": "A 2-sample t-test assuming equal variance"}, {"k": "C", "t": "Z-Test with continuity correction"}, {"k": "D", "t": "A 2-sample unequal variances t-test"}, {"k": "E", "t": "Binomial Test"}], "ans": ["D"], "exp": "So sánh trung bình 2 nhóm độc lập cỡ mẫu nhỏ (n=25) với phương sai chưa biết và không bằng nhau (s1 ≈ 4.86, s2 ≈ 3.43) → dùng Welch's 2-sample unequal variances t-test (D).", "trap": "Luôn ưu tiên unequal variances t-test (Welch) khi không chắc phương sai hai nhóm bằng nhau."}, {"id": 87, "exams": [{"exam": "SU26-FE", "num": 2}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Which component is responsible for ensuring that applications are healthy and running in worker nodes?", "opts": [{"k": "A", "t": "Kubernetes Master"}, {"k": "B", "t": "Kubelet"}, {"k": "C", "t": "API Server"}, {"k": "D", "t": "Deployment"}], "ans": ["B"], "exp": "Kubelet là agent chạy trên mỗi worker node, đảm bảo các container trong pod đang chạy đúng và khỏe mạnh."}, {"id": 88, "exams": [{"exam": "SU26-FE", "num": 3}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "Which of the following best describes multiclass classification?", "opts": [{"k": "A", "t": "Each sample can have multiple labels."}, {"k": "B", "t": "Each sample is assigned to only one label."}, {"k": "C", "t": "It is limited to two classes only."}, {"k": "D", "t": "It does not require any evaluation metrics."}], "ans": ["B"], "exp": "Trong phân loại đa lớp (multiclass), có từ 3 lớp trở lên nhưng mỗi mẫu chỉ thuộc duy nhất 1 nhãn (khác với multi-label ở đáp án A)."}, {"id": 89, "exams": [{"exam": "SU26-FE", "num": 4}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Where should you store your API key and sensitive information?", "opts": [{"k": "A", "t": "In a publicly accessible file"}, {"k": "B", "t": "On a machine you trust in a secure file"}, {"k": "C", "t": "In a shared document"}, {"k": "D", "t": "In the cloud without encryption"}], "ans": ["B"], "exp": "API key và thông tin nhạy cảm cần lưu trên máy tin cậy trong tệp bảo mật (hoặc biến môi trường), không commit lên repo công khai."}, {"id": 90, "exams": [{"exam": "SU26-FE", "num": 5}], "topic": "Deep Learning", "type": "tf", "selectCount": 1, "q": "A typical convolutional neural network is constructed using a combination of convolutional, pooling and dense layers.", "opts": [{"k": "A", "t": "True"}, {"k": "B", "t": "False"}], "ans": ["A"], "exp": "Đúng (True). Kiến trúc CNN điển hình gồm các lớp tích chập (convolutional), lớp gộp (pooling) và các lớp kết nối đầy đủ (dense/fully connected) ở cuối."}, {"id": 91, "exams": [{"exam": "SU26-FE", "num": 6}], "topic": "Deep Learning", "type": "single", "selectCount": 1, "q": "Which of the following is not an example of a variant/application of gradient descent that we have covered?", "opts": [{"k": "A", "t": "batch gradient descent"}, {"k": "B", "t": "mini-batch gradient descent"}, {"k": "C", "t": "regularized gradient descent"}, {"k": "D", "t": "stochastic gradient descent"}, {"k": "E", "t": "gradient descent applied to regression"}], "ans": ["C"], "exp": "3 biến thể chuẩn của Gradient Descent là Batch, Mini-batch và Stochastic (SGD). Regularization được thêm vào hàm mất mát chứ không có biến thể tên 'regularized gradient descent'."}, {"id": 92, "exams": [{"exam": "SU26-FE", "num": 7}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "What is the purpose of Exploratory Data Analysis (EDA)?", "opts": [{"k": "A", "t": "To clean the data"}, {"k": "B", "t": "To create summaries and visualizations of the data"}, {"k": "C", "t": "To build predictive models"}, {"k": "D", "t": "To gather raw data"}], "ans": ["B"], "exp": "Mục đích của EDA là tạo thống kê tóm tắt và trực quan hóa nhằm hiểu cấu trúc, phân phối, ngoại lệ và mối liên hệ trong dữ liệu."}, {"id": 93, "exams": [{"exam": "SU26-FE", "num": 8}], "topic": "Deep Learning", "type": "single", "selectCount": 1, "q": "Which of the following was not discussed as a tunable parameter of a neural network?", "opts": [{"k": "A", "t": "Hardware availability"}, {"k": "B", "t": "Activation functions: sigmoid, tanh, softmax, ReLU, leaky ReLU"}, {"k": "C", "t": "Regularization techniques: weight decay, early stopping, dropout"}, {"k": "D", "t": "Training method: Loss function, learning rate, batch size, number of epochs"}, {"k": "E", "t": "Structure: the number of hidden layers, the number of nodes in each layer"}], "ans": ["A"], "exp": "Hardware availability (phần cứng) là ràng buộc hạ tầng, không phải siêu tham số tinh chỉnh (tunable hyperparameter) của mạng nơ-ron."}, {"id": 94, "exams": [{"exam": "SU26-FE", "num": 9}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "Which of the following best describes the focus of this course?", "opts": [{"k": "A", "t": "Strict adherence to a specific process model"}, {"k": "B", "t": "Incorporating best practices into the workflow"}, {"k": "C", "t": "Learning only from data science literature"}, {"k": "D", "t": "Avoiding any structured approach"}], "ans": ["B"], "exp": "Khóa học AI Enterprise Workflow tập trung vào việc lồng ghép các best practices vào quy trình làm việc AI thực tế thay vì rập khuôn cứng nhắc một mô hình duy nhất."}, {"id": 95, "exams": [{"exam": "SU26-FE", "num": 10}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "What is a common approach used by classifiers that default to a one-vs-all strategy?", "opts": [{"k": "A", "t": "A single classifier is trained for all classes."}, {"k": "B", "t": "A different classifier is trained for each label."}, {"k": "C", "t": "All classes are treated as one single class."}, {"k": "D", "t": "It is not applicable to multiclass classification."}], "ans": ["B"], "exp": "Chiến lược One-vs-All (One-vs-Rest) huấn luyện một bộ phân loại nhị phân riêng biệt cho từng lớp/nhãn (lớp đó vs tất cả các lớp còn lại)."}, {"id": 96, "exams": [{"exam": "SU26-FE", "num": 11}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Which of the following best describes Continuous Deployment?", "opts": [{"k": "A", "t": "Manual deployments of software"}, {"k": "B", "t": "Automated deployments of software"}, {"k": "C", "t": "Merging changes infrequently"}, {"k": "D", "t": "Extensive testing before deployment"}], "ans": ["B"], "exp": "Continuous Deployment (CD) tự động hóa hoàn toàn việc triển khai các thay đổi đã vượt qua kiểm thử lên môi trường production."}, {"id": 97, "exams": [{"exam": "SU26-FE", "num": 12}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "Which of the following techniques is commonly used to address class imbalance?", "opts": [{"k": "A", "t": "Over-sampling"}, {"k": "B", "t": "Under-sampling"}, {"k": "C", "t": "Both A and B"}, {"k": "D", "t": "None of the above"}], "ans": ["C"], "exp": "Cả Over-sampling (tăng mẫu lớp thiểu số, vd: SMOTE) và Under-sampling (giảm mẫu lớp đa số) đều được dùng để xử lý mất cân bằng lớp."}, {"id": 98, "exams": [{"exam": "SU26-FE", "num": 13}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "Which of the following can lead to sampling bias?", "opts": [{"k": "A", "t": "Using a larger dataset"}, {"k": "B", "t": "Under-representing certain subgroups in the data"}, {"k": "C", "t": "Increasing the number of features"}, {"k": "D", "t": "Using cross-validation"}], "ans": ["B"], "exp": "Sampling bias xảy ra khi mẫu dữ liệu không đại diện cho tổng thể, chẳng hạn một số nhóm con (subgroups) bị thiếu hụt tỷ lệ."}, {"id": 99, "exams": [{"exam": "SU26-FE", "num": 14}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "What does the --executor-memory option specify in the spark-submit command?", "opts": [{"k": "A", "t": "The amount of memory allocated to the driver"}, {"k": "B", "t": "The amount of memory allocated to each executor"}, {"k": "C", "t": "The total memory for the Spark application"}, {"k": "D", "t": "The memory required for the script"}], "ans": ["B"], "exp": "Cờ `--executor-memory` quy định dung lượng RAM cấp phát cho mỗi Spark executor (còn cho driver là `--driver-memory`)."}, {"id": 100, "exams": [{"exam": "SU26-FE", "num": 15}], "topic": "Optimization, Python & Spark", "type": "tf", "selectCount": 1, "q": "If we continue to add GPUs or other computational resources, the time it takes to train a model will always continue to decrease.", "opts": [{"k": "A", "t": "True"}, {"k": "B", "t": "False"}], "ans": ["B"], "exp": "Sai (False). Theo định luật Amdahl và chi phí đồng bộ/giao tiếp giữa các GPU (communication overhead), thêm GPU vượt ngưỡng sẽ giảm hiệu quả hoặc thậm chí làm chậm lại."}, {"id": 101, "exams": [{"exam": "SU26-FE", "num": 16}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "In the design thinking process, what phase are team members currently working on?", "opts": [{"k": "A", "t": "Ideate"}, {"k": "B", "t": "Prototype"}, {"k": "C", "t": "Empathize"}, {"k": "D", "t": "Test"}], "ans": ["C"], "exp": "Trong tình huống khởi đầu dự án AAVAIL khi nhóm lắng nghe vấn đề và nhu cầu từ ban quản lý/khách hàng, nhóm đang ở giai đoạn Empathize.", "trap": "Câu hỏi trích từ tình huống video của khóa học nhưng bị lược mất đoạn dẫn."}, {"id": 102, "exams": [{"exam": "SU26-FE", "num": 17}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "What is emphasized as important when carrying out data visualization in an enterprise context?", "opts": [{"k": "A", "t": "Speed of execution"}, {"k": "B", "t": "Reproducibility and communication"}, {"k": "C", "t": "Complexity of models"}, {"k": "D", "t": "Use of advanced algorithms"}], "ans": ["B"], "exp": "Trong môi trường doanh nghiệp, trực quan hóa dữ liệu nhấn mạnh khả năng tái lập (reproducibility) và truyền đạt rõ ràng tới các bên liên quan (communication)."}, {"id": 103, "exams": [{"exam": "SU26-FE", "num": 18}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "What is the primary purpose of Natural Language Processing (NLP)?", "opts": [{"k": "A", "t": "To create visual content"}, {"k": "B", "t": "To analyze and understand human language"}, {"k": "C", "t": "To develop hardware components"}, {"k": "D", "t": "To manage databases"}], "ans": ["B"], "exp": "NLP tập trung vào việc giúp máy tính phân tích, hiểu và tạo sinh ngôn ngữ tự nhiên của con người."}, {"id": 104, "exams": [{"exam": "SU26-FE", "num": 19}], "topic": "ML, Metrics & Stats", "type": "tf", "selectCount": 1, "q": "Cross-validation along with train-test splits are critical tools to help ensure our models are well calibrated for unseen data.", "opts": [{"k": "A", "t": "True"}, {"k": "B", "t": "False"}], "ans": ["A"], "exp": "Đúng (True). Chia tập train-test kết hợp cross-validation giúp đánh giá khả năng tổng quát hóa của mô hình trên dữ liệu chưa từng thấy."}, {"id": 105, "exams": [{"exam": "SU26-FE", "num": 20}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "Which method can be used to compare distributions of data?", "opts": [{"k": "A", "t": "Linear regression"}, {"k": "B", "t": "Kullback-Leibler divergence"}, {"k": "C", "t": "Decision trees"}, {"k": "D", "t": "Neural networks"}], "ans": ["B"], "exp": "Kullback-Leibler (KL) divergence đo mức độ khác biệt giữa hai phân phối xác suất — thường dùng để phát hiện data drift."}, {"id": 106, "exams": [{"exam": "SU26-FE", "num": 21}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "Which of the following is a common task during the \"Define\" stage?", "opts": [{"k": "A", "t": "Data collection"}, {"k": "B", "t": "Data cleaning and preliminary exploratory data analysis"}, {"k": "C", "t": "Model training"}, {"k": "D", "t": "Business opportunity identification"}], "ans": ["B"], "exp": "Trong cách ánh xạ Design Thinking vào IBM AI Workflow: Empathize = xác định cơ hội kinh doanh (D), Define = làm sạch dữ liệu & EDA sơ bộ (B).", "trap": "Bẫy rất hay sai: trong IBM AI Workflow, 'Define' tương ứng với Data cleaning & preliminary EDA, KHÔNG phải Business opportunity (thuộc Empathize)."}, {"id": 107, "exams": [{"exam": "SU26-FE", "num": 22}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "What does ETL stand for in data processing?", "opts": [{"k": "A", "t": "Extract, Transform, Load"}, {"k": "B", "t": "Evaluate, Test, Load"}, {"k": "C", "t": "Extract, Transfer, Load"}, {"k": "D", "t": "Evaluate, Transform, Load"}], "ans": ["A"], "exp": "ETL là viết tắt của Extract (Trích xuất), Transform (Biến đổi) và Load (Nạp vào kho dữ liệu)."}, {"id": 108, "exams": [{"exam": "SU26-FE", "num": 23}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "What is the primary goal of the \"Empathize\" stage in the data science process?", "opts": [{"k": "A", "t": "To gather data"}, {"k": "B", "t": "To understand business opportunities"}, {"k": "C", "t": "To clean the data"}, {"k": "D", "t": "To build a model"}], "ans": ["B"], "exp": "Giai đoạn Empathize (Thấu cảm) tập trung vào việc thấu hiểu người dùng, bên liên quan và xác định cơ hội kinh doanh."}, {"id": 109, "exams": [{"exam": "SU26-FE", "num": 24}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "Which of the following is a method used for topic modeling?", "opts": [{"k": "A", "t": "Principal Component Analysis (PCA)"}, {"k": "B", "t": "Latent Dirichlet Allocation (LDA)"}, {"k": "C", "t": "Support Vector Machines (SVM)"}, {"k": "D", "t": "K-Means Clustering"}], "ans": ["B"], "exp": "Latent Dirichlet Allocation (LDA) là mô hình xác suất phổ biến nhất cho bài toán mô hình hóa chủ đề (topic modeling)."}, {"id": 110, "exams": [{"exam": "SU26-FE", "num": 25}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "During which phase of the design thinking process does AAVAIL move to define challenges?", "opts": [{"k": "A", "t": "Empathize"}, {"k": "B", "t": "Define"}, {"k": "C", "t": "Ideate"}, {"k": "D", "t": "Prototype"}], "ans": ["B"], "exp": "Xác định và đóng khung rõ các thách thức (define challenges) diễn ra ở giai đoạn Define."}, {"id": 111, "exams": [{"exam": "SU26-FE", "num": 26}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Which file format is commonly used for storing structured data in a tabular format?", "opts": [{"k": "A", "t": "JSON"}, {"k": "B", "t": "XML"}, {"k": "C", "t": "CSV"}, {"k": "D", "t": "TXT"}], "ans": ["C"], "exp": "CSV (Comma-Separated Values) là định dạng tiêu chuẩn để lưu dữ liệu có cấu trúc dạng bảng (hàng và cột)."}, {"id": 112, "exams": [{"exam": "SU26-FE", "num": 27}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Which tool is mentioned as an industry standard in the Python ecosystem for data science?", "opts": [{"k": "A", "t": "RStudio"}, {"k": "B", "t": "Jupyter notebooks"}, {"k": "C", "t": "Spyder"}, {"k": "D", "t": "Tableau"}], "ans": ["B"], "exp": "Jupyter notebooks được nêu rõ là tiêu chuẩn công nghiệp trong hệ sinh thái Python cho Khoa học dữ liệu."}, {"id": 113, "exams": [{"exam": "SU26-FE", "num": 28}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What is Port Forwarding in Docker?", "opts": [{"k": "A", "t": "The process of creating a data file on the local computer that persists after the container is closed"}, {"k": "B", "t": "Sending one container to multiple nodes on a multicloud environment"}, {"k": "C", "t": "Allowing data to be passed in and out of a docker container and controlling which applications can do this"}, {"k": "D", "t": "Building one Docker image using another docker image as a template"}], "ans": ["C"], "exp": "Port forwarding (cờ `-p host_port:container_port`) ánh xạ cổng mạng để cho phép lưu lượng đi vào/ra container và kiểm soát ứng dụng nào được truy cập."}, {"id": 114, "exams": [{"exam": "SU26-FE", "num": 29}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What does a Docker container include?", "opts": [{"k": "A", "t": "Only the application code"}, {"k": "B", "t": "Code, runtime libraries, and a private filesystem"}, {"k": "C", "t": "Only the operating system"}, {"k": "D", "t": "Only the database"}], "ans": ["B"], "exp": "Một Docker container đóng gói đầy đủ mã nguồn, thư viện runtime và một hệ thống tệp riêng biệt (private filesystem)."}, {"id": 115, "exams": [{"exam": "SU26-FE", "num": 30}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "Which of the following is a common use case for NLP in large enterprises?", "opts": [{"k": "A", "t": "Managing financial transactions"}, {"k": "B", "t": "Processing and analyzing customer feedback"}, {"k": "C", "t": "Designing physical products"}, {"k": "D", "t": "Conducting scientific experiments"}], "ans": ["B"], "exp": "Xử lý và phân tích phản hồi khách hàng (đánh giá, email, ticket hỗ trợ) là ứng dụng NLP điển hình ở các doanh nghiệp lớn."}, {"id": 116, "exams": [{"exam": "SU26-FE", "num": 31}], "topic": "NLP, CV & IBM Watson", "type": "tf", "selectCount": 1, "q": "You may only pass a pickle file to save your model in the Watson Machine Learning library.", "opts": [{"k": "A", "t": "True"}, {"k": "B", "t": "False"}], "ans": ["B"], "exp": "Sai (False). Watson Machine Learning hỗ trợ lưu trực tiếp đối tượng mô hình (scikit-learn, Spark, Keras/TF, PyTorch, PMML, ONNX...), không giới hạn chỉ dùng file pickle."}, {"id": 117, "exams": [{"exam": "SU26-FE", "num": 32}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "What is the purpose of the spark-submit command?", "opts": [{"k": "A", "t": "To create a Spark cluster"}, {"k": "B", "t": "To submit applications to a Spark cluster"}, {"k": "C", "t": "To monitor Spark jobs"}, {"k": "D", "t": "To install Spark"}], "ans": ["B"], "exp": "`spark-submit` là lệnh dùng để gửi và khởi chạy ứng dụng Spark lên cluster."}, {"id": 118, "exams": [{"exam": "SU26-FE", "num": 33}], "topic": "Data Ingestion & EDA", "type": "multi", "selectCount": 3, "q": "Which tasks should be included in a data ingestion pipeline? (Choose 3 answers)", "opts": [{"k": "A", "t": "Account for missing data, faulty data, repeated observations and other data integrity issues"}, {"k": "B", "t": "Ensure that expected data is returned given a specific set of parameters"}, {"k": "C", "t": "Ensure that an expected format is returned"}, {"k": "D", "t": "Ensure that models produce expected results"}], "ans": ["A", "B", "C"], "exp": "Pipeline thu nạp dữ liệu (data ingestion) chịu trách nhiệm toàn vẹn dữ liệu (A), trả đúng dữ liệu theo tham số (B) và đúng định dạng mong đợi (C). Kiểm thử kết quả model (D) thuộc bước kiểm thử mô hình.", "trap": "Câu CHỌN 3 ĐÁP ÁN (A, B, C) — loại trừ D."}, {"id": 119, "exams": [{"exam": "SU26-FE", "num": 34}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Which of the following best describes the quality of data?", "opts": [{"k": "A", "t": "It only refers to the data collection methods."}, {"k": "B", "t": "It includes both the observations and the maturity of the data."}, {"k": "C", "t": "It is irrelevant to project success."}, {"k": "D", "t": "It is solely determined by the data storage system."}], "ans": ["B"], "exp": "Chất lượng dữ liệu bao gồm cả chất lượng các bản ghi/quan sát lẫn mức độ trưởng thành (maturity) của quy trình quản trị dữ liệu."}, {"id": 120, "exams": [{"exam": "SU26-FE", "num": 35}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Which list contains one or more elements that were presented as non-essential when creating a logging system to monitor the performance of a machine learning model that has been deployed?", "opts": [{"k": "A", "t": "request_type, input data"}, {"k": "B", "t": "model_version_number, timestamp"}, {"k": "C", "t": "predictions/recommendations, timestamp"}, {"k": "D", "t": "input_data_summary, runtime"}], "ans": ["A"], "exp": "Lưu toàn bộ raw `input data` là không thiết yếu (tốn dung lượng và rủi ro riêng tư); thay vào đó chỉ cần lưu `input_data_summary` cùng version, timestamp, prediction và runtime."}, {"id": 121, "exams": [{"exam": "SU26-FE", "num": 36}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "Which of the following lists contains one or more references to a technology that is not a specific python package used to speed up and improve the performance of python code?", "opts": [{"k": "A", "t": "py-cuda, Cython"}, {"k": "B", "t": "multiprocessing, mpi4py"}, {"k": "C", "t": "subprocessing, symmetric-multiprocessing"}, {"k": "D", "t": "threading, ipyparallel"}], "ans": ["C"], "exp": "`symmetric-multiprocessing` (SMP) là khái niệm kiến trúc phần cứng và `subprocessing` không phải tên gói Python (gói chuẩn là `subprocess`)."}, {"id": 122, "exams": [{"exam": "SU26-FE", "num": 37}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "A start-up has a speech-to-text service incorporating gestures and body language. Customers are very satisfied, but sales to new customers tend to be very slow to acquire. Which business opportunity should be the highest priority?", "opts": [{"k": "A", "t": "Develop and delivery new products to existing customers"}, {"k": "B", "t": "Develop new products and target new customers"}, {"k": "C", "t": "Use customer segmentation and/or market analysis to help marketing with new customers"}, {"k": "D", "t": "Use customer segmentation and/or market analysis to move into a different market"}], "ans": ["C"], "exp": "Sản phẩm hiện tại đã khiến khách hàng rất hài lòng, nút thắt nằm ở khâu thu hút khách mới → ưu tiên cao nhất là phân khúc khách hàng & phân tích thị trường để hỗ trợ marketing tìm khách mới (C)."}, {"id": 123, "exams": [{"exam": "SU26-FE", "num": 38}], "topic": "Data Ingestion & EDA", "type": "single", "selectCount": 1, "q": "Which of the following is NOT normally a part of the EDA process?", "opts": [{"k": "A", "t": "Visual summaries of the data"}, {"k": "B", "t": "Connecting the data to the business opportunity"}, {"k": "C", "t": "Communication to stakeholders"}, {"k": "D", "t": "Predictive linear or logistic regression"}], "ans": ["D"], "exp": "Xây dựng mô hình dự đoán (linear/logistic regression) thuộc giai đoạn Modeling, không phải một phần thông thường của EDA."}, {"id": 124, "exams": [{"exam": "SU26-FE", "num": 39}], "topic": "Optimization, Python & Spark", "type": "single", "selectCount": 1, "q": "Which of the following is NOT a recommended tool for optimizing code?", "opts": [{"k": "A", "t": "Cython"}, {"k": "B", "t": "mpi4py"}, {"k": "C", "t": "TensorBoard"}, {"k": "D", "t": "ipyparallel"}], "ans": ["C"], "exp": "TensorBoard là công cụ trực quan hóa quá trình huấn luyện deep learning (loss, graph, embeddings), không phải công cụ tối ưu hóa tốc độ thực thi mã Python như Cython, mpi4py hay ipyparallel."}, {"id": 125, "exams": [{"exam": "SU26-FE", "num": 40}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "In which situation would you most strongly consider MAE over RMSE as a regression metric?", "opts": [{"k": "A", "t": "where we would like to interpret the error metric in terms of the original units"}, {"k": "B", "t": "like predicting daily temperature where we expect a small range of values"}, {"k": "C", "t": "like predicting time to failure for a machine where we expect a long tailed distribution of values"}, {"k": "D", "t": "like predicting the category or topic associated with a document"}, {"k": "E", "t": "where we would like to interpret the error metric as a squared version of the original units"}], "ans": ["C"], "exp": "MAE ít nhạy cảm với giá trị ngoại lai (outliers) và phân phối đuôi dài (long-tailed distribution) hơn RMSE (vốn bình phương sai số nên phạt rất nặng các ngoại lệ). Lưu ý: cả MAE và RMSE đều có cùng đơn vị gốc."}, {"id": 126, "exams": [{"exam": "SU26-FE", "num": 41}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What is a potential consequence of software changes on model performance?", "opts": [{"k": "A", "t": "Improved accuracy"}, {"k": "B", "t": "Performance drift"}, {"k": "C", "t": "Increased training time"}, {"k": "D", "t": "No impact at all"}], "ans": ["B"], "exp": "Thay đổi phần mềm, phiên bản thư viện hoặc pipeline tiền xử lý có thể gây ra sai lệch đầu vào/đầu ra dẫn tới performance drift."}, {"id": 127, "exams": [{"exam": "SU26-FE", "num": 42}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "Which of the following statements does not describe valid use case for dimensionality reduction?", "opts": [{"k": "A", "t": "Principal components analysis to process images used in classification."}, {"k": "B", "t": "Non-negative matrix factorization to resolve topics from a corpus of words."}, {"k": "C", "t": "t-distributed stochastic neighbor embedding to visualize the results of a clustering algorithm."}, {"k": "D", "t": "Using an ANOVA to select a subset of features"}, {"k": "E", "t": "Down-sampling of the majority class"}], "ans": ["E"], "exp": "Down-sampling lớp đa số là giảm số lượng hàng (số mẫu) để xử lý class imbalance, KHÔNG phải giảm số chiều đặc trưng (cột)."}, {"id": 128, "exams": [{"exam": "SU26-FE", "num": 43}], "topic": "ML, Metrics & Stats", "type": "single", "selectCount": 1, "q": "In a confusion matrix, what does True Positive (TP) represent?", "opts": [{"k": "A", "t": "Correctly predicted negative cases"}, {"k": "B", "t": "Incorrectly predicted positive cases"}, {"k": "C", "t": "Correctly predicted positive cases"}, {"k": "D", "t": "Incorrectly predicted negative cases"}], "ans": ["C"], "exp": "True Positive (TP) là số trường hợp thực tế là dương (positive) và mô hình dự đoán đúng là dương."}, {"id": 129, "exams": [{"exam": "SU26-FE", "num": 44}], "topic": "Optimization, Python & Spark", "type": "tf", "selectCount": 1, "q": "A Spark cluster is generally managed using a Docker container and a YAML file.", "opts": [{"k": "A", "t": "True"}, {"k": "B", "t": "False"}], "ans": ["B"], "exp": "Sai (False). Spark cluster thường được quản lý bởi các cluster manager chuyên dụng như YARN, Apache Mesos, Kubernetes hoặc Spark Standalone — không chỉ bằng một Docker container và file YAML."}, {"id": 130, "exams": [{"exam": "SU26-FE", "num": 45}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "Which statement best describes why visualization of topics can have an impact on the business opportunity?", "opts": [{"k": "A", "t": "Because sharing with domain experts might enable topic-specific feature engineering"}, {"k": "B", "t": "Because visual inspection can help choose the number of topics"}, {"k": "C", "t": "Because we are able to see the top words with each topic"}, {"k": "D", "t": "Because we are able to see the relative importance of each topic across the corpus"}, {"k": "E", "t": "Because domain experts can visually inspect the validity of the topics"}], "ans": ["A"], "exp": "Chia sẻ trực quan hóa chủ đề (như pyLDAvis) với chuyên gia nghiệp vụ (domain experts) giúp thiết kế đặc trưng theo chủ đề (topic-specific feature engineering) gắn trực tiếp với bài toán kinh doanh."}, {"id": 131, "exams": [{"exam": "SU26-FE", "num": 46}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "When training a custom classifier in Watson Visual Recognition the negative images should be:", "opts": [{"k": "A", "t": "As visually similar as possible to the positive images"}, {"k": "B", "t": "Background images without the positive images"}, {"k": "C", "t": "As random as possible to establish a background"}, {"k": "D", "t": "Randomly generated from the positive images"}, {"k": "E", "t": "Visually distinct from the positive images"}], "ans": ["A"], "exp": "Theo khuyến nghị chính thức của IBM Watson Visual Recognition, ảnh âm (negative examples) nên càng giống về mặt thị giác với ảnh dương càng tốt (hard negatives) để mô hình học được ranh giới phân biệt tinh tế.", "trap": "Bẫy ngược trực giác! Rất nhiều người chọn nhầm E (visually distinct), đáp án đúng là A."}, {"id": 132, "exams": [{"exam": "SU26-FE", "num": 47}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "Why is it important to ensure that minimally required data is available?", "opts": [{"k": "A", "t": "To reduce the size of the data set"}, {"k": "B", "t": "To monitor model performance and debug issues"}, {"k": "C", "t": "To make data collection easier"}, {"k": "D", "t": "To avoid using log files"}], "ans": ["B"], "exp": "Đảm bảo có sẵn lượng dữ liệu tối thiểu cần thiết (như log đầu vào tóm tắt, dự đoán, phiên bản) giúp giám sát hiệu năng và gỡ lỗi (debug) khi model gặp sự cố."}, {"id": 133, "exams": [{"exam": "SU26-FE", "num": 48}], "topic": "NLP, CV & IBM Watson", "type": "single", "selectCount": 1, "q": "What is the principal reason to create a virtual environment before creating your model locally?", "opts": [{"k": "A", "t": "Because all models should have their own virtual environment"}, {"k": "B", "t": "Because it will ensure that the most recent packages are used"}, {"k": "C", "t": "Because virtual environments can be containerized easily"}, {"k": "D", "t": "Because the Python client for Watson Machine Learning has specific dependencies"}, {"k": "E", "t": "Because it ensures that locally created/trained models are compatible with Watson Machine Learning"}], "ans": ["E"], "exp": "Lý do chính khi tạo virtual environment lúc huấn luyện cục bộ trong khóa IBM là khớp đúng phiên bản Python/thư viện để mô hình tương thích khi đẩy lên Watson Machine Learning."}, {"id": 134, "exams": [{"exam": "SU26-FE", "num": 49}], "topic": "Docker, K8s & MLOps", "type": "single", "selectCount": 1, "q": "What does a deployment in Kubernetes manage?", "opts": [{"k": "A", "t": "The API server"}, {"k": "B", "t": "The desired state of applications"}, {"k": "C", "t": "The health of worker nodes"}, {"k": "D", "t": "The network configuration"}], "ans": ["B"], "exp": "Kubernetes Deployment quản lý trạng thái mong muốn (desired state) của ứng dụng: số lượng replica pod, cập nhật rolling update và rollback."}, {"id": 135, "exams": [{"exam": "SU26-FE", "num": 50}], "topic": "Business & Process Models", "type": "single", "selectCount": 1, "q": "Which types of programming tasks best describes what you are expected to already have some familiarity with before beginning this course?", "opts": [{"k": "A", "t": "dashboarding, high performance computing, and code profiling"}, {"k": "B", "t": "numeric computing, data munging, data visualization and data modeling"}, {"k": "C", "t": "convex optimization, python programming, statistical programming"}, {"k": "D", "t": "continuous integration, linear programming, and data exploration"}], "ans": ["B"], "exp": "Kiến thức nền yêu cầu trước khi học AI Enterprise Workflow gồm: numeric computing (NumPy), data munging (Pandas), data visualization và data modeling."}];
+
+    const STORAGE_KEY = 'aid301c_study_hub_v1';
+    const DEFAULT_PERSIST = { mastered: [], flagged: [], attempts: 0, correct: 0 };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_PERSIST };
+        const parsed = JSON.parse(raw);
+        return {
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : [],
+          flagged: Array.isArray(parsed.flagged) ? parsed.flagged : [],
+          attempts: Number(parsed.attempts) || 0,
+          correct: Number(parsed.correct) || 0,
+        };
+      } catch (e) {
+        return { ...DEFAULT_PERSIST };
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) {}
+    }
+
+    const TOPICS = [...new Set(QUESTIONS.map(q => q.topic))];
+
+    const state = {
+      tab: 'overview',
+      progress: loadProgress(),
+      // Practice state
+      filterSet: 'all',
+      filterTopic: 'all',
+      mode: 'practice', // 'practice' | 'exam'
+      deck: [],
+      index: 0,
+      selections: {}, // qId -> array of keys
+      checked: {},    // qId -> boolean
+      examSubmitted: false,
+      timerSeconds: 45 * 60,
+      timerId: null,
+      // Flashcards state
+      fcFilter: 'unmastered',
+      fcDeck: [],
+      fcIndex: 0,
+      fcFlipped: false,
+      // Bank state
+      bankSearch: '',
+      bankFilter: 'all',
+      bankRevealAll: false,
+      bankOpenId: null,
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatInline(text) {
+      return escapeHtml(text).replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+    }
+
+    function splitCodeFromQuestion(qText) {
+      const match = qText.match(/```python\n([\s\S]*?)```/);
+      if (!match) return { text: qText, code: null };
+      return {
+        text: qText.replace(match[0], '').trim(),
+        code: match[1].trim(),
+      };
+    }
+
+    function isSameAnswer(selected, correct) {
+      if (!Array.isArray(selected) || selected.length !== correct.length) return false;
+      const a = [...selected].sort().join(',');
+      const b = [...correct].sort().join(',');
+      return a === b;
+    }
+
+    function filterQuestions(setKey, topicKey) {
+      return QUESTIONS.filter(q => {
+        if (topicKey && topicKey !== 'all' && q.topic !== topicKey) return false;
+        if (setKey === 'all') return true;
+        if (setKey === 'dups') return q.exams.length > 1;
+        if (setKey === 'traps') return Boolean(q.trap) || q.selectCount > 1;
+        if (setKey === 'multi') return q.selectCount > 1;
+        if (setKey === 'flagged') return state.progress.flagged.includes(q.id);
+        if (setKey === 'unmastered') return !state.progress.mastered.includes(q.id);
+        return q.exams.some(e => e.exam === setKey);
+      });
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerSeconds = 45 * 60;
+      renderTimer();
+      state.timerId = setInterval(() => {
+        state.timerSeconds = Math.max(0, state.timerSeconds - 1);
+        renderTimer();
+        if (state.timerSeconds === 0) {
+          stopTimer();
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function renderTimer() {
+      const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+      const s = String(state.timerSeconds % 60).padStart(2, '0');
+      $('examTimerText').textContent = `${m}:${s}`;
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-tab px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-xs transition-colors'
+          : 'nav-tab px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors';
+      });
+      ['overview', 'practice', 'flashcards', 'bank'].forEach(v => {
+        $(`view-${v}`).classList.toggle('hidden', v !== tab);
+      });
+      if (tab === 'overview') renderOverview();
+      if (tab === 'practice') renderPractice();
+      if (tab === 'flashcards') {
+        rebuildFlashcards(false);
+        renderFlashcard();
+      }
+      if (tab === 'bank') renderBank();
+    }
+
+    function updateGlobalStats() {
+      const m = state.progress.mastered.length;
+      const pct = Math.round((m / QUESTIONS.length) * 100);
+      $('headerMasteryPill').textContent = `${m}/${QUESTIONS.length} đã thuộc`;
+      $('statMastered').textContent = m;
+      $('statMasteredPct').textContent = `${pct}%`;
+      if (state.progress.attempts > 0) {
+        const acc = Math.round((state.progress.correct / state.progress.attempts) * 100);
+        $('statAccuracy').textContent = `${acc}%`;
+        $('statAttempted').textContent = `${state.progress.attempts} lượt làm`;
+      } else {
+        $('statAccuracy').textContent = '—';
+        $('statAttempted').textContent = '0 lượt làm';
+      }
+    }
+
+    let topicChartInstance = null;
+    function renderOverview() {
+      updateGlobalStats();
+      const counts = TOPICS.map(t => QUESTIONS.filter(q => q.topic === t).length);
+      const chipsEl = $('topicChips');
+      chipsEl.innerHTML = TOPICS.map((t, i) => `
+        <button data-topic-jump="${escapeHtml(t)}" class="topic-jump-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-indigo-400 hover:bg-indigo-50 text-xs font-medium text-slate-700 transition-colors">
+          <span>${escapeHtml(t)}</span>
+          <span class="font-mono font-bold text-indigo-600">${counts[i]}</span>
+        </button>
+      `).join('');
+      chipsEl.querySelectorAll('.topic-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filterSet = 'all';
+          state.filterTopic = btn.dataset.topicJump;
+          state.mode = 'practice';
+          stopTimer();
+          $('filterSet').value = 'all';
+          $('filterTopic').value = state.filterTopic;
+          rebuildPracticeDeck();
+          switchTab('practice');
+        });
+      });
+
+      const ctx = $('topicChart').getContext('2d');
+      if (topicChartInstance) topicChartInstance.destroy();
+      topicChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: TOPICS,
+          datasets: [{
+            label: 'Số câu hỏi duy nhất',
+            data: counts,
+            backgroundColor: '#4F46E5',
+            borderRadius: 8,
+            barThickness: 20,
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.raw} câu (${Math.round((ctx.raw / QUESTIONS.length) * 100)}%)`
+              }
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { stepSize: 5, color: '#64748B' } },
+            y: { grid: { display: false }, ticks: { color: '#0F172A', font: { size: 12, weight: '500' } } }
+          }
+        }
+      });
+    }
+
+    function rebuildPracticeDeck(shuffle = false) {
+      let list = filterQuestions(state.filterSet, state.filterTopic);
+      if (shuffle) {
+        list = [...list].sort(() => Math.random() - 0.5);
+      } else if (['SU26-RE', 'SP26-FE', 'SU26-FE'].includes(state.filterSet)) {
+        list = [...list].sort((a, b) => {
+          const na = a.exams.find(e => e.exam === state.filterSet)?.num || 0;
+          const nb = b.exams.find(e => e.exam === state.filterSet)?.num || 0;
+          return na - nb;
+        });
+      }
+      state.deck = list;
+      state.index = 0;
+      state.selections = {};
+      state.checked = {};
+      state.examSubmitted = false;
+      $('examResultBanner').classList.add('hidden');
+      if (state.mode === 'exam' && list.length > 0) {
+        startTimer();
+      } else {
+        stopTimer();
+      }
+      renderPractice();
+    }
+
+    function renderPractice() {
+      updateGlobalStats();
+      const isExam = state.mode === 'exam';
+      $('toggleModeBtn').textContent = isExam ? 'Chế độ: Thi thử' : 'Chế độ: Luyện tập';
+      $('examTimerBadge').classList.toggle('hidden', !isExam || state.examSubmitted);
+      $('examTimerBadge').classList.toggle('inline-flex', isExam && !state.examSubmitted);
+      $('finishExamBtn').classList.toggle('hidden', !isExam || state.examSubmitted || state.deck.length === 0);
+
+      if (state.deck.length === 0) {
+        $('practiceEmpty').classList.remove('hidden');
+        $('practiceCard').classList.add('hidden');
+        $('questionPalette').innerHTML = '';
+        $('paletteSummary').textContent = '0/0';
+        return;
+      }
+      $('practiceEmpty').classList.add('hidden');
+      $('practiceCard').classList.remove('hidden');
+
+      const q = state.deck[state.index];
+      const sel = state.selections[q.id] || [];
+      const isChecked = isExam ? state.examSubmitted : Boolean(state.checked[q.id]);
+
+      $('qCounter').textContent = `${state.index + 1} / ${state.deck.length}`;
+      $('qTopicBadge').textContent = q.topic;
+      $('qExamBadges').innerHTML = q.exams.map(e =>
+        `<span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">${e.exam} #${e.num}</span>`
+      ).join('') + (q.exams.length > 1
+        ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">Trùng 2 đề</span>`
+        : '');
+
+      if (q.selectCount > 1) {
+        $('qMultiBadge').textContent = `Chọn ${q.selectCount} đáp án`;
+        $('qMultiBadge').classList.remove('hidden');
+      } else {
+        $('qMultiBadge').classList.add('hidden');
+      }
+
+      const isFlagged = state.progress.flagged.includes(q.id);
+      const isMastered = state.progress.mastered.includes(q.id);
+      $('flagBtn').className = isFlagged
+        ? 'inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 transition-colors'
+        : 'inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors';
+      $('masterBtn').className = isMastered
+        ? 'inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 transition-colors'
+        : 'inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors';
+
+      const parts = splitCodeFromQuestion(q.q);
+      $('qText').innerHTML = formatInline(parts.text);
+      if (parts.code) {
+        $('qCodeBlock').textContent = parts.code;
+        $('qCodeBlock').classList.remove('hidden');
+      } else {
+        $('qCodeBlock').classList.add('hidden');
+      }
+
+      const optsEl = $('qOptions');
+      optsEl.innerHTML = q.opts.map(o => {
+        const chosen = sel.includes(o.k);
+        const isCorrectOpt = q.ans.includes(o.k);
+        let cls = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50 text-slate-800';
+        let badgeCls = 'bg-slate-100 text-slate-700';
+
+        if (!isChecked && chosen) {
+          cls = 'border-indigo-600 bg-indigo-50/70 text-indigo-950 ring-1 ring-indigo-600';
+          badgeCls = 'bg-indigo-600 text-white';
+        } else if (isChecked) {
+          if (isCorrectOpt) {
+            cls = 'border-emerald-500 bg-emerald-50 text-emerald-950';
+            badgeCls = 'bg-emerald-600 text-white';
+          } else if (chosen && !isCorrectOpt) {
+            cls = 'border-rose-400 bg-rose-50 text-rose-950';
+            badgeCls = 'bg-rose-600 text-white';
+          } else {
+            cls = 'border-slate-200 bg-slate-50/60 text-slate-500';
+          }
+        }
+        return `
+          <button data-opt="${o.k}" class="opt-btn w-full text-left p-3.5 sm:p-4 rounded-xl border ${cls} flex items-start gap-3">
+            <span class="shrink-0 w-7 h-7 rounded-lg font-mono text-xs font-bold flex items-center justify-center ${badgeCls}">${o.k}</span>
+            <span class="text-sm sm:text-[15px] leading-snug pt-0.5">${formatInline(o.t)}</span>
+          </button>
+        `;
+      }).join('');
+
+      optsEl.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectOption(q, btn.dataset.opt));
+      });
+
+      if (isChecked) {
+        const ok = isSameAnswer(sel, q.ans);
+        $('qExplanationBox').classList.remove('hidden');
+        $('qResultStatus').className = ok
+          ? 'text-sm font-bold flex items-center gap-2 text-emerald-700'
+          : 'text-sm font-bold flex items-center gap-2 text-rose-700';
+        $('qResultStatus').textContent = ok
+          ? `Chính xác! Đáp án: ${q.ans.join(', ')}`
+          : `Chưa chính xác — Đáp án đúng là: ${q.ans.join(', ')}`;
+        $('qExpText').innerHTML = formatInline(q.exp);
+        if (q.trap) {
+          $('qTrapText').innerHTML = formatInline(q.trap);
+          $('qTrapBox').classList.remove('hidden');
+        } else {
+          $('qTrapBox').classList.add('hidden');
+        }
+      } else {
+        $('qExplanationBox').classList.add('hidden');
+      }
+
+      $('prevBtn').disabled = state.index === 0;
+      $('nextBtn').disabled = state.index === state.deck.length - 1;
+      $('checkBtn').classList.toggle('hidden', isExam || isChecked);
+
+      renderPalette();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function selectOption(q, key) {
+      if (state.mode === 'exam' && state.examSubmitted) return;
+      if (state.mode === 'practice' && state.checked[q.id]) return;
+
+      const current = state.selections[q.id] ? [...state.selections[q.id]] : [];
+      if (q.selectCount === 1) {
+        state.selections[q.id] = [key];
+      } else {
+        const idx = current.indexOf(key);
+        if (idx >= 0) current.splice(idx, 1);
+        else if (current.length < q.selectCount) current.push(key);
+        state.selections[q.id] = current;
+      }
+      renderPractice();
+    }
+
+    function checkCurrentQuestion() {
+      const q = state.deck[state.index];
+      if (!q || state.checked[q.id]) return;
+      const sel = state.selections[q.id] || [];
+      if (sel.length === 0) return;
+
+      state.checked[q.id] = true;
+      const ok = isSameAnswer(sel, q.ans);
+      state.progress.attempts += 1;
+      if (ok) state.progress.correct += 1;
+      saveProgress();
+      renderPractice();
+    }
+
+    function submitExam() {
+      if (state.examSubmitted || state.deck.length === 0) return;
+      stopTimer();
+      state.examSubmitted = true;
+      let correctCount = 0;
+      state.deck.forEach(q => {
+        const sel = state.selections[q.id] || [];
+        if (isSameAnswer(sel, q.ans)) correctCount++;
+      });
+      const total = state.deck.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const score10 = ((correctCount / total) * 10).toFixed(1);
+      state.progress.attempts += total;
+      state.progress.correct += correctCount;
+      saveProgress();
+
+      $('examResultScore').textContent = `${correctCount}/${total} câu đúng (${pct}% — ${score10} điểm)`;
+      $('examResultDetail').textContent = pct >= 80
+        ? 'Rất vững! Bạn có thể xem lại các câu sai trong danh sách bên phải.'
+        : 'Hãy xem lại các ô màu đỏ bên phải và nhấn "Đánh dấu" để ôn kỹ hơn.';
+      $('examResultBanner').classList.remove('hidden');
+      renderPractice();
+    }
+
+    function renderPalette() {
+      const answeredCount = state.deck.filter(q => (state.selections[q.id] || []).length > 0).length;
+      $('paletteSummary').textContent = `${answeredCount}/${state.deck.length}`;
+      const isExam = state.mode === 'exam';
+
+      $('questionPalette').innerHTML = state.deck.map((q, idx) => {
+        const active = idx === state.index;
+        const sel = state.selections[q.id] || [];
+        const checked = isExam ? state.examSubmitted : Boolean(state.checked[q.id]);
+        const flagged = state.progress.flagged.includes(q.id);
+
+        let cls = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+        if (checked) {
+          cls = isSameAnswer(sel, q.ans)
+            ? 'bg-emerald-500 text-white'
+            : 'bg-rose-500 text-white';
+        } else if (sel.length > 0) {
+          cls = 'bg-indigo-100 text-indigo-800 border border-indigo-300';
+        }
+        if (active) cls += ' ring-2 ring-offset-1 ring-indigo-600';
+
+        return `
+          <button data-jump="${idx}" class="relative h-9 rounded-lg font-mono text-xs font-semibold transition-all ${cls}">
+            ${idx + 1}
+            ${flagged ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      $('questionPalette').querySelectorAll('button[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.index = Number(btn.dataset.jump);
+          renderPractice();
+        });
+      });
+    }
+
+    // Flashcards
+    function rebuildFlashcards(shuffle = false) {
+      let list = filterQuestions(state.fcFilter, 'all');
+      if (shuffle) list = [...list].sort(() => Math.random() - 0.5);
+      state.fcDeck = list;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+    }
+
+    function renderFlashcard() {
+      if (state.fcDeck.length === 0) {
+        $('fcEmpty').classList.remove('hidden');
+        $('fcStage').classList.add('hidden');
+        $('fcCounter').textContent = '0 / 0';
+        return;
+      }
+      $('fcEmpty').classList.add('hidden');
+      $('fcStage').classList.remove('hidden');
+      const q = state.fcDeck[state.fcIndex];
+      $('fcCounter').textContent = `${state.fcIndex + 1} / ${state.fcDeck.length}`;
+      $('fcTopic').textContent = q.topic;
+      $('fcExams').textContent = q.exams.map(e => `${e.exam} #${e.num}`).join(' • ');
+      const parts = splitCodeFromQuestion(q.q);
+      $('fcFrontQ').innerHTML = formatInline(parts.text);
+      $('fcFrontOpts').innerHTML = q.opts.map(o =>
+        `<div class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-100"><span class="font-mono font-bold text-slate-900 mr-1.5">${o.k}.</span>${formatInline(o.t)}</div>`
+      ).join('');
+
+      const ansTexts = q.opts.filter(o => q.ans.includes(o.k)).map(o => `${o.k}. ${o.t}`);
+      $('fcBackAns').innerHTML = ansTexts.map(t => `<div>${formatInline(t)}</div>`).join('');
+      $('fcBackExp').innerHTML = formatInline(q.exp);
+      if (q.trap) {
+        $('fcBackTrap').innerHTML = `<strong>Bẫy đề:</strong> ${formatInline(q.trap)}`;
+        $('fcBackTrap').classList.remove('hidden');
+      } else {
+        $('fcBackTrap').classList.add('hidden');
+      }
+      $('fcCard').classList.toggle('is-flipped', state.fcFlipped);
+    }
+
+    // Bank
+    function renderBank() {
+      const qStr = state.bankSearch.trim().toLowerCase();
+      const list = filterQuestions(state.bankFilter, 'all').filter(q => {
+        if (!qStr) return true;
+        const hay = (q.q + ' ' + q.topic + ' ' + q.exp + ' ' + q.opts.map(o => o.t).join(' ')).toLowerCase();
+        return hay.includes(qStr);
+      });
+
+      $('bankCount').textContent = `Hiển thị ${list.length} / ${QUESTIONS.length} câu hỏi`;
+      $('bankList').innerHTML = list.map(q => {
+        const open = state.bankRevealAll || state.bankOpenId === q.id;
+        const ansOpts = q.opts.filter(o => q.ans.includes(o.k)).map(o => `${o.k}. ${o.t}`).join(' | ');
+        const parts = splitCodeFromQuestion(q.q);
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <button data-bank-id="${q.id}" class="bank-toggle w-full text-left p-4 hover:bg-slate-50/70 flex items-start justify-between gap-3 transition-colors">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[11px] font-bold text-slate-400">#${q.id}</span>
+                  ${q.exams.map(e => `<span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${e.exam} #${e.num}</span>`).join('')}
+                  ${q.exams.length > 1 ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Trùng</span>' : ''}
+                  ${q.selectCount > 1 ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Chọn ${q.selectCount}</span>` : ''}
+                  <span class="text-[11px] text-slate-500">${escapeHtml(q.topic)}</span>
+                </div>
+                <div class="text-sm sm:text-[15px] font-semibold text-slate-900 leading-snug">${formatInline(parts.text)}</div>
+              </div>
+              <span class="shrink-0 text-xs font-semibold text-indigo-600 mt-1">${open ? 'Ẩn' : 'Xem'}</span>
+            </button>
+            ${open ? `
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100 bg-slate-50/60 space-y-2 text-sm">
+                <div class="font-semibold text-emerald-700">Đáp án: ${formatInline(ansOpts)}</div>
+                <div class="text-slate-600 leading-relaxed">${formatInline(q.exp)}</div>
+                ${q.trap ? `<div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 px-3 py-2 rounded-lg"><strong>Lưu ý:</strong> ${formatInline(q.trap)}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      $('bankList').querySelectorAll('.bank-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.bankId);
+          state.bankOpenId = state.bankOpenId === id ? null : id;
+          renderBank();
+        });
+      });
+    }
+
+    // Init & Event Bindings
+    function init() {
+      // Populate topic dropdown
+      const ft = $('filterTopic');
+      TOPICS.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        ft.appendChild(opt);
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filterSet = btn.dataset.preset;
+          state.filterTopic = 'all';
+          state.mode = 'practice';
+          $('filterSet').value = state.filterSet;
+          $('filterTopic').value = 'all';
+          rebuildPracticeDeck();
+          switchTab('practice');
+        });
+      });
+
+      document.querySelectorAll('.mock-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filterSet = btn.dataset.mock;
+          state.filterTopic = 'all';
+          state.mode = 'exam';
+          $('filterSet').value = state.filterSet;
+          $('filterTopic').value = 'all';
+          rebuildPracticeDeck();
+          switchTab('practice');
+        });
+      });
+
+      $('filterSet').addEventListener('change', e => {
+        state.filterSet = e.target.value;
+        rebuildPracticeDeck();
+      });
+      $('filterTopic').addEventListener('change', e => {
+        state.filterTopic = e.target.value;
+        rebuildPracticeDeck();
+      });
+      $('shuffleBtn').addEventListener('click', () => rebuildPracticeDeck(true));
+
+      $('toggleModeBtn').addEventListener('click', () => {
+        state.mode = state.mode === 'practice' ? 'exam' : 'practice';
+        rebuildPracticeDeck();
+      });
+      $('finishExamBtn').addEventListener('click', submitExam);
+      $('retryExamBtn').addEventListener('click', () => rebuildPracticeDeck());
+
+      $('checkBtn').addEventListener('click', checkCurrentQuestion);
+      $('prevBtn').addEventListener('click', () => {
+        if (state.index > 0) { state.index--; renderPractice(); }
+      });
+      $('nextBtn').addEventListener('click', () => {
+        if (state.index < state.deck.length - 1) { state.index++; renderPractice(); }
+      });
+
+      $('flagBtn').addEventListener('click', () => {
+        const q = state.deck[state.index];
+        if (!q) return;
+        const i = state.progress.flagged.indexOf(q.id);
+        if (i >= 0) state.progress.flagged.splice(i, 1);
+        else state.progress.flagged.push(q.id);
+        saveProgress();
+        renderPractice();
+      });
+
+      $('masterBtn').addEventListener('click', () => {
+        const q = state.deck[state.index];
+        if (!q) return;
+        const i = state.progress.mastered.indexOf(q.id);
+        if (i >= 0) state.progress.mastered.splice(i, 1);
+        else state.progress.mastered.push(q.id);
+        saveProgress();
+        renderPractice();
+      });
+
+      // Flashcards listeners
+      $('fcFilter').addEventListener('change', e => {
+        state.fcFilter = e.target.value;
+        rebuildFlashcards(false);
+        renderFlashcard();
+      });
+      $('fcShuffleBtn').addEventListener('click', () => {
+        rebuildFlashcards(true);
+        renderFlashcard();
+      });
+      $('fcScene').addEventListener('click', () => {
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcard();
+      });
+      $('fcPrevBtn').addEventListener('click', () => {
+        if (state.fcIndex > 0) { state.fcIndex--; state.fcFlipped = false; renderFlashcard(); }
+      });
+      $('fcNextBtn').addEventListener('click', () => {
+        if (state.fcIndex < state.fcDeck.length - 1) { state.fcIndex++; state.fcFlipped = false; renderFlashcard(); }
+      });
+      $('fcGotItBtn').addEventListener('click', () => {
+        const q = state.fcDeck[state.fcIndex];
+        if (!q) return;
+        if (!state.progress.mastered.includes(q.id)) state.progress.mastered.push(q.id);
+        saveProgress();
+        updateGlobalStats();
+        if (state.fcFilter === 'unmastered') {
+          state.fcDeck.splice(state.fcIndex, 1);
+          if (state.fcIndex >= state.fcDeck.length) state.fcIndex = Math.max(0, state.fcDeck.length - 1);
+        } else if (state.fcIndex < state.fcDeck.length - 1) {
+          state.fcIndex++;
+        }
+        state.fcFlipped = false;
+        renderFlashcard();
+      });
+      $('fcReviewAgainBtn').addEventListener('click', () => {
+        const q = state.fcDeck[state.fcIndex];
+        if (!q) return;
+        const i = state.progress.mastered.indexOf(q.id);
+        if (i >= 0) state.progress.mastered.splice(i, 1);
+        saveProgress();
+        updateGlobalStats();
+        if (state.fcIndex < state.fcDeck.length - 1) state.fcIndex++;
+        state.fcFlipped = false;
+        renderFlashcard();
+      });
+
+      // Bank listeners
+      $('bankSearch').addEventListener('input', e => {
+        state.bankSearch = e.target.value;
+        renderBank();
+      });
+      $('bankFilter').addEventListener('change', e => {
+        state.bankFilter = e.target.value;
+        renderBank();
+      });
+      $('bankRevealAllBtn').addEventListener('click', () => {
+        state.bankRevealAll = !state.bankRevealAll;
+        $('bankRevealAllBtn').textContent = state.bankRevealAll ? 'Ẩn tất cả đáp án' : 'Hiện tất cả đáp án';
+        renderBank();
+      });
+
+      // Reset Modal
+      $('openResetModalBtn').addEventListener('click', () => $('resetModal').classList.remove('hidden'));
+      $('cancelResetBtn').addEventListener('click', () => $('resetModal').classList.add('hidden'));
+      $('confirmResetBtn').addEventListener('click', () => {
+        state.progress = { ...DEFAULT_PERSIST };
+        saveProgress();
+        $('resetModal').classList.add('hidden');
+        renderOverview();
+        if (state.tab === 'practice') renderPractice();
+        if (state.tab === 'flashcards') { rebuildFlashcards(false); renderFlashcard(); }
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', e => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+        if (state.tab === 'practice' && state.deck.length > 0) {
+          const q = state.deck[state.index];
+          if (e.key >= '1' && e.key <= '6') {
+            const opt = q.opts[Number(e.key) - 1];
+            if (opt) selectOption(q, opt.k);
+          } else if (e.key === 'Enter') {
+            if (state.mode === 'practice' && !state.checked[q.id]) checkCurrentQuestion();
+            else if (state.index < state.deck.length - 1) { state.index++; renderPractice(); }
+          } else if (e.key === 'ArrowRight' && state.index < state.deck.length - 1) {
+            state.index++; renderPractice();
+          } else if (e.key === 'ArrowLeft' && state.index > 0) {
+            state.index--; renderPractice();
+          }
+        } else if (state.tab === 'flashcards' && state.fcDeck.length > 0) {
+          if (e.key === ' ') {
+            e.preventDefault();
+            state.fcFlipped = !state.fcFlipped;
+            renderFlashcard();
+          } else if (e.key === 'ArrowRight' && state.fcIndex < state.fcDeck.length - 1) {
+            state.fcIndex++; state.fcFlipped = false; renderFlashcard();
+          } else if (e.key === 'ArrowLeft' && state.fcIndex > 0) {
+            state.fcIndex--; state.fcFlipped = false; renderFlashcard();
+          }
+        }
+      });
+
+      rebuildPracticeDeck();
+      switchTab('overview');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
